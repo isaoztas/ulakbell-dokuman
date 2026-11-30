@@ -2981,7 +2981,7 @@
     {
       "id": "tw-acma",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Teleweb'i açma: tarayıcı izni",
       "intro": "Telefon paneli (Teleweb), ulakBELL'in içinden telefon görüşmesi yapmanızı sağlar. Panelin ekrana gelmesi için tarayıcınızın ulakBELL'e bildirim izni vermesi gerekir. Bu ayarı her bilgisayarda bir kez yaparsınız. Görüşme yapabilmek için mikrofon izninin de açık olması gerekir.",
       "image": "img/bildirim_izni.jpg",
@@ -2999,7 +2999,7 @@
         },
         {
           "title": "Sayfayı yenileyin",
-          "text": "Kilit simgesinin solundaki yenile simgesine tıklayın. Telefon paneli dahilinizle ekranın sağında açılır."
+          "text": "Kilit simgesinin solundaki yenile simgesine tıklayın. Teleweb ekranın sağ altında açılır."
         }
       ],
       "items": [
@@ -3028,79 +3028,89 @@
     {
       "id": "telefon-paneli",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Panelin bölümleri",
-      "intro": "Telefon paneli ekranın sağında durur. Görselde çağrı yokken panelin hali görünüyor. Sol üstteki taşıma simgesinden tutup paneli ekranda istediğiniz yere sürükleyebilirsiniz.",
-      "image": "img/telefon_paneli_oklu.jpg",
-      "imageAlt": "Telefon paneli (Teleweb)",
+      "intro": "Teleweb, ekranın köşesinde duran telefonunuzdur. Görselde çağrı yokken hali görünüyor. Üstteki tutamaktan sürükleyerek ekranda istediğiniz yere taşıyabilir, sağ alt köşeden büyütüp küçültebilirsiniz.",
+      "image": "img/tw2_panel.jpg",
+      "imageAlt": "Teleweb (yeni tasarım)",
       "bakedPins": true,
       "imageMax": 420,
       "steps": [],
       "items": [
         {
           "name": "Durum",
-          "desc": "Müsait, mola türleri ve diğer durumlar arasında geçiş yapar. Çağrı almak için Müsait olmalısınız. Ayrıntılar Durum ve mola bölümünde.",
+          "desc": "Müsait, Meşgul ve mola türleri arasında geçiş yapar. Çağrı almak için Müsait olmalısınız. Ayrıntılar Durumlar ve mola bölümünde.",
           "x": 0,
           "y": 0
         },
         {
           "name": "Kuyrukta bekleyen",
-          "desc": "O anda kuyrukta sırada bekleyen kişi sayısı.",
+          "desc": "O anda kuyrukta sırada bekleyen kişi sayısı (yetkiniz varsa görünür).",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Teleweb'i gizle",
-          "desc": "Paneli küçültür; tekrar tıklayınca açılır. Gizliyken de çağrı gelir.",
+          "name": "⋯ menüsü",
+          "desc": "Günüm, Yöneticiden yardım iste, Ayrı pencerede aç, Üst çubuğa yerleştir, Kulaklık düğmeleri, Sesler ve karşılama, Gürültü azaltma, Koyu görünüm, Boyut, Görünüm ve Ayarlar ve kısayollar buradadır.",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Resim içinde resim (PiP) ve Klavye kısa yolları",
-          "desc": "Kare simgesi paneli ayrı küçük bir pencerede, diğer programların üstünde tutar. “i” simgesi kısa yolları, bağlantı testini ve ses ayarlarını açar.",
+          "name": "Küçült",
+          "desc": "Teleweb'i küçük bir hapa çevirir; tekrar tıklayınca açılır. Küçükken de çağrı gelir, cevaplayabilirsiniz.",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "name": "Tutamak",
+          "desc": "Sürükleyerek teleweb'i taşır.",
           "x": 0,
           "y": 0
         },
         {
           "name": "Numara alanı",
-          "desc": "Aranacak numara burada görünür. Soldaki simge kopyaladığınız numarayı yapıştırır, çöp kutusu numarayı siler, sağdaki ok son rakamı siler.",
+          "desc": "Aranacak numara. Boşken yapıştır düğmesi, doluyken sil düğmesi görünür (tek tık son rakamı, çift tık tümünü siler).",
           "x": 0,
           "y": 0
         },
         {
           "name": "Tuş takımı",
-          "desc": "Numara yazmak için kullanılır. Görüşme sırasında karşı tarafın sesli menüsünde tuşlama yapmak için de kullanılır.",
-          "x": 0,
-          "y": 0
-        },
-        {
-          "name": "Ara",
-          "desc": "Numara alanındaki numarayı arar.",
+          "desc": "Numara yazmak için kullanılır.",
           "x": 0,
           "y": 0
         },
         {
           "name": "Rehber",
-          "desc": "Telefon Rehberi'ni açar; kişi veya dahili seçip arayabilir ya da aktarabilirsiniz. Rehberde kişilerin anlık durumu da görünür.",
+          "desc": "Telefon Rehberi'ni açar; kişiyi seçip arayabilir ya da aktarabilirsiniz.",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "name": "Ara",
+          "desc": "Numarayı arar. Enter tuşu da arar.",
           "x": 0,
           "y": 0
         },
         {
           "name": "Mola süresi",
-          "desc": "Moladayken panelin üstünde mola süreniz görünür. Üzerine tıklayınca son mola geçişinizden beri geçen süre ile gün içindeki toplam mola süreniz arasında geçiş yapar."
+          "desc": "Moladayken kartta mola anı görünür: geçen süre, varsa kalan süre ve Dön düğmesi."
+        },
+        {
+          "name": "Boyut",
+          "desc": "Sağ alt köşeden sürükleyerek ya da ⋯ › Boyut ile %80–150 arasında büyütüp küçültün; çift tıklayınca varsayılana döner."
         }
       ],
       "imageSize": [
-        800,
-        784
+        684,
+        1068
       ]
     },
     {
       "id": "durumlar",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Durumlar ve mola",
-      "intro": "Durumunuz, size çağrı gelip gelmeyeceğini belirler ve süpervizörün ekranında anlık görünür. Mola türleri kurumunuz tarafından tanımlanır.",
+      "intro": "Durumunuz, size çağrı gelip gelmeyeceğini belirler ve süpervizörün ekranında anlık görünür. Sol üstteki renkli etikete dokununca durum listesi açılır; mola türleri kurumunuz tarafından tanımlanır.",
       "items": [
         {
           "name": "Müsait",
@@ -3116,15 +3126,23 @@
         },
         {
           "name": "Mola türleri",
-          "desc": "Mola, Eğitim, Yemek gibi kurumunuzun tanımladığı durumlar. Moladayken çağrı gelmez; panel mola sürenizi gösterir."
+          "desc": "Yemek, Toplantı, Eğitim gibi kurumunuzun tanımladığı durumlar; her birinin kendi rengi vardır. Moladayken çağrı gelmez."
+        },
+        {
+          "name": "Mola anı",
+          "desc": "Görselde: 1 durum etiketi (seçili mola), 2 halka, 3 geçen süre ve altında kalan süre, 4 Dön. Süre sınırı yoksa kalan yerine bugünkü toplam molanız yazar; halka sınıra yaklaştıkça dolar. Dön'e dokununca Müsait olursunuz."
         },
         {
           "name": "Mola talebi",
-          "desc": "Mola hakkınız dolduysa ya da seçtiğiniz mola türü yönetici onayı gerektiriyorsa talebiniz süpervizöre gider. Onaylanınca molaya geçersiniz; görüşme sırasında onaylanırsa çağrı bitince geçersiniz. Reddedilirse “Mola talebiniz reddedildi” uyarısı çıkar."
+          "desc": "Mola süreniz dolduysa ya da aynı anda molada olan kişi sınırı aşıldıysa “Yönetici onayı gerekli!” penceresi çıkar. Kısa bir açıklama yazıp İstekte Bulun'a basın; talebiniz süpervizöre gider. Onaylanınca molaya geçersiniz; reddedilirse “Mola talebiniz reddedildi” uyarısı çıkar."
         },
         {
           "name": "Kapalı",
           "desc": "Panelden çıkış yapmış durumdasınız."
+        },
+        {
+          "name": "Yeni mola türü",
+          "desc": "Yetkiniz varsa durum listesinin en altındaki Yeni mola türü ile ad ve renk seçip yeni mola türü eklersiniz; isterseniz “Geçmek için yönetici onayı gereksin” işaretlenir."
         }
       ],
       "example": {
@@ -3166,26 +3184,34 @@
             "Vardiya bitti"
           ]
         ]
-      }
+      },
+      "image": "img/tw2_mola.jpg",
+      "imageAlt": "Moladayken teleweb: mola anı",
+      "bakedPins": true,
+      "imageMax": 420,
+      "imageSize": [
+        684,
+        1203
+      ]
     },
     {
       "id": "tw-cevaplama",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Gelen çağrıyı cevaplama",
-      "intro": "Müsait durumdayken kuyruktaki çağrılar size yönlendirilir. Çağrı geldiğinde zil çalar, tarayıcı bildirimi çıkar ve panelde arayanın numarası görünür.",
+      "intro": "Müsait durumdayken kuyruktaki çağrılar size yönlendirilir. Çağrı geldiğinde zil çalar, tarayıcı bildirimi çıkar ve teleweb'de “Gelen çağrı” yazar.",
       "steps": [
         {
           "title": "Müsait olun",
-          "text": "Panelin üstündeki durum kutusu yeşil Müsait olmalıdır."
+          "text": "Teleweb'in sol üstündeki etiket yeşil Müsait olmalıdır."
         },
         {
           "title": "Çağrı gelince arayanı görün",
-          "text": "Panelde arayanın numarası, kayıtlıysa adı ve çağrının geldiği kuyruk yazar."
+          "text": "Arayanın adı (kayıtlıysa), numarası ve çağrının geldiği kuyruk yazar."
         },
         {
           "title": "Cevapla'ya basın",
-          "text": "Yeşil telefon simgesi çağrıyı açar. Kırmızı simge çağrıyı reddeder (yetkiniz varsa). Kurumunuzda otomatik cevaplama açıksa çağrı kendiliğinden açılır."
+          "text": "F2 ya da Enter da cevaplar. Reddet çağrıyı reddeder (yetkiniz varsa). Kurumunuzda otomatik cevaplama açıksa çağrı kendiliğinden açılır."
         },
         {
           "title": "Çağrı Ekranı'nda kaydı yapın",
@@ -3193,11 +3219,11 @@
         },
         {
           "title": "Görüşmeyi bitirin",
-          "text": "Kırmızı Kapat simgesine basın."
+          "text": "Kırmızı Görüşmeyi bitir düğmesine basın."
         },
         {
-          "title": "Sonuç kodunu seçin",
-          "text": "Panel “Çağrı sonuç kodu seçin.” der. Uygun kodu seçin; seçmezseniz sistem sizi molaya alır."
+          "title": "Çağrı sonucunu seçin",
+          "text": "“Görüşme nasıl sonuçlandı?” penceresinde uygun sonucu seçip Kaydet'e basın; seçmezseniz sistem sizi molaya alır."
         },
         {
           "title": "İşlem tamamlama",
@@ -3206,34 +3232,20 @@
       ],
       "items": [
         {
-          "name": "“telefon çalıyor...”",
-          "desc": "Panelin başlığı çağrı geldiğini gösterir; zil çalar ve tarayıcı bildirimi çıkar.",
-          "x": 0,
-          "y": 0
+          "name": "Gelen çağrı",
+          "desc": "Teleweb'in üstünde “Gelen çağrı” yazar; zil çalar ve tarayıcı bildirimi çıkar."
         },
         {
           "name": "Arayan",
-          "desc": "Arayanın numarası ve kayıtlıysa adı. Çağrının geldiği kuyruk da burada yazabilir.",
-          "x": 0,
-          "y": 0
+          "desc": "Arayanın adı ve numarası; altında çağrının geldiği kuyruk."
         },
         {
           "name": "Kara listeye ekle",
-          "desc": "Rahatsız edici numarayı kara listeye ekler (yetkiniz varsa).",
-          "x": 0,
-          "y": 0
+          "desc": "Numaranın yanındaki yasak simgesi rahatsız edici numarayı kara listeye ekler (yetkiniz varsa)."
         },
         {
-          "name": "Reddet",
-          "desc": "Kırmızı simge çağrıyı reddeder (yetkiniz varsa).",
-          "x": 0,
-          "y": 0
-        },
-        {
-          "name": "Cevapla",
-          "desc": "Yeşil simge çağrıyı açar.",
-          "x": 0,
-          "y": 0
+          "name": "Reddet / Cevapla",
+          "desc": "Kırmızı Reddet çağrıyı reddeder (yetkiniz varsa); yeşil Cevapla çağrıyı açar."
         }
       ],
       "example": {
@@ -3273,24 +3285,28 @@
     {
       "id": "tw-arama",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Dışarıyı arama",
-      "intro": "Panelden kişileri, numaraları ve dahilileri arayabilirsiniz. Ara butonu görünmüyorsa arama yetkiniz kapalıdır.",
+      "intro": "Teleweb'den kişileri, numaraları ve dahilileri arayabilirsiniz. Ara düğmesi görünmüyorsa arama yetkiniz kapalıdır.",
       "steps": [
         {
           "title": "Numarayı girin",
-          "text": "Tuş takımıyla yazın ya da kopyaladığınız numarayı yapıştır simgesiyle numara alanına aktarın."
+          "text": "Klavyeden yazın, tuş takımına dokunun ya da boş numara alanındaki yapıştır düğmesiyle kopyaladığınız numarayı alın."
         },
         {
-          "title": "Ara'ya basın",
-          "text": "Karşı taraf açana kadar panelde arama sürer; vazgeçmek için Kapat'a basın."
+          "title": "Ara'ya ya da Enter'a basın",
+          "text": "Karşı taraf açana kadar “Aranıyor…” yazar; vazgeçmek için Aramayı bitir'e basın."
         },
         {
           "title": "Rehberden arama",
-          "text": "Rehber simgesiyle Telefon Rehberi'ni açın, kişiyi veya dahiliyi seçip arayın."
+          "text": "Rehber düğmesiyle Telefon Rehberi'ni açın, kişiyi ya da dahiliyi seçip arayın."
         },
         {
-          "title": "Görüşme bitince sonuç kodunu seçin",
+          "title": "Teleweb küçükken",
+          "text": "Küçük görünümde telefon simgesine dokunun, numarayı yazıp Enter'a basın."
+        },
+        {
+          "title": "Görüşme bitince çağrı sonucunu seçin",
           "text": "Giden aramalar da İstatistiklerim ekranındaki Giden Aramalar tablosuna kaydedilir."
         }
       ],
@@ -3502,7 +3518,7 @@
     {
       "id": "tw-rehber",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Rehberden arama",
       "intro": "Rehber, kurumunuzdaki kişileri ve birimleri dahilileriyle listeler. Paneldeki Rehber simgesiyle açılır. Kişinin yanındaki nokta o anki durumunu gösterir.",
       "image": "img/tw_rehber.jpg",
@@ -3511,7 +3527,7 @@
       "imageMax": 640,
       "steps": [
         {
-          "title": "Paneldeki Rehber simgesine basın",
+          "title": "Teleweb'deki Rehber düğmesine basın",
           "text": "Telefon Rehberi penceresi açılır."
         },
         {
@@ -3563,177 +3579,201 @@
     {
       "id": "tw-gorusme",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Görüşme sırasında",
-      "intro": "Çağrıyı cevapladığınızda panelde görüşme süresi saymaya başlar ve görüşme butonları çıkar. Butonlar kurumunuzun ayarlarına ve yetkinize göre değişebilir.",
-      "image": "img/tw_gorusmede.jpg",
-      "imageAlt": "Görüşme sırasında panel",
+      "intro": "Çağrıyı cevapladığınızda süre saymaya başlar ve görüşme düğmeleri çıkar; aktarma alanı da kendiliğinden hazır gelir. Düğmeler kurumunuzun ayarlarına ve yetkinize göre değişebilir.",
+      "image": "img/tw2_gorusme.jpg",
+      "imageAlt": "Görüşme sırasında teleweb",
       "items": [
         {
-          "name": "Süre ve arayan",
-          "desc": "Görüşme süresi, arayanın numarası ve adı.",
+          "name": "Süre",
+          "desc": "Görüşme süresi.",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Kapat",
-          "desc": "Görüşmeyi bitirir. Ankete aktarım zorunluysa çalışmaz; Ankete aktarma bölümüne bakın.",
+          "name": "Arayan",
+          "desc": "Arayanın adı, kuyruk ve numarası.",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Mikrofon ve Beklemeye al",
-          "desc": "Mikrofon simgesi sesinizi kapatır/açar. Pause simgesi arayanı bekletir; bekletirken simge “Beklemeden çık” olur.",
+          "name": "Ses sorunu bildir",
+          "desc": "Seste sorun varsa uyarı simgesiyle tek tıkla bildirin; ses kaydı ve bağlantı ölçümleri ekibe gider.",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "name": "Kara listeye ekle",
+          "desc": "Numarayı kara listeye ekler (yetkiniz varsa).",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "name": "Sessiz",
+          "desc": "Mikrofonunuzu kapatır/açar (varsayılan kısayol F9).",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "name": "Beklet",
+          "desc": "Arayanı bekletir; bekletirken düğme Devam olur.",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "name": "Tuşlar",
+          "desc": "Karşı tarafın sesli menüsünde tuşlama yapmak için tuş takımını açar.",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "name": "Aktar",
+          "desc": "Aktarma alanını gösterir/gizler. Arayan ankete katılmayı kabul ettiyse üzerinde işaret çıkar.",
           "x": 0,
           "y": 0
         },
         {
           "name": "Rehber",
-          "desc": "Rehberi açar; görüşme sırasında buradan aktarabilirsiniz.",
+          "desc": "Rehberi açar; buradan da aktarabilirsiniz.",
           "x": 0,
           "y": 0
         },
         {
-          "name": "numaraya aktar",
-          "desc": "Aktarma alanı. Tıklayınca aktarma butonları açılır; Doğrudan ve Danışarak aktarma bölümlerine bakın.",
+          "name": "Görüşmeyi bitir",
+          "desc": "Görüşmeyi kapatır (varsayılan kısayol F10). Ankete aktarım zorunluysa çalışmaz; Ankete aktarma bölümüne bakın.",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Tuşlama",
-          "desc": "Karşı tarafın sesli menüsü tuşlama isterse tuş takımına basın."
-        },
-        {
-          "name": "Ankete aktar",
-          "desc": "Yetkiniz ve kurumunuzda anket varsa aktarma satırında Ankete aktar simgesi de görünür."
+          "name": "Aktarma alanı",
+          "desc": "Numarayı yazıp Enter'a basınca çağrı doğrudan aktarılır. Doğrudan ve Danışarak aktarma bölümlerine bakın.",
+          "x": 0,
+          "y": 0
         }
       ],
       "bakedPins": true,
       "imageMax": 420,
       "imageSize": [
-        900,
-        936
+        684,
+        1146
       ]
     },
     {
       "id": "aktarma",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Doğrudan aktarma",
       "intro": "Doğrudan aktarmada çağrıyı hemen başka bir kişiye, dahiliye ya da kuyruğa gönderirsiniz; siz görüşmeden çıkarsınız. Aktaracağınız kişinin konuyu bildiğinden eminseniz kullanın.",
       "steps": [
         {
-          "title": "“numaraya aktar” alanına tıklayın",
-          "text": "Görüşme sırasında panelin altında görünür. Tıklayınca altında iki aktarma simgesi açılır."
+          "title": "Aktarma alanına numarayı yazın",
+          "text": "Çağrıyı cevapladığınızda alan kendiliğinden açılır. Dahiliyi ya da telefon numarasını yazın (örnekte 2105) veya Rehber'den kişiyi seçin."
         },
         {
-          "title": "Aktaracağınız yeri girin",
-          "text": "Dahili numarayı ya da telefon numarasını yazın (örnekte 2105) veya Rehber'den kişiyi seçin."
+          "title": "Enter'a ya da Doğrudan'a basın",
+          "text": "Çağrı aktarılır, siz görüşmeden çıkarsınız ve teleweb sizin için boşalır."
         },
         {
-          "title": "Sağdaki ok simgesine (Doğrudan aktar) basın",
-          "text": "Çağrı aktarılır, siz görüşmeden çıkarsınız ve panel sizin için boşalır."
-        },
-        {
-          "title": "Sonuç kodunu seçin",
+          "title": "Çağrı sonucunu seçin",
           "text": "Örneğin “Birime aktarıldı”."
         }
       ],
       "items": [
         {
           "name": "Aktarma alanı",
-          "desc": "Aktaracağınız dahili ya da numara. Soldaki çöp kutusu siler, sağdaki ok son rakamı siler.",
+          "desc": "Aktaracağınız dahili ya da numara. Sağdaki silme düğmesi son rakamı siler.",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Danışarak aktar",
-          "desc": "Karışık ok simgesi. Önce aktaracağınız kişiyle konuşmak için kullanın (Danışarak aktarma bölümü).",
+          "name": "Danışarak",
+          "desc": "Önce aktaracağınız kişiyle konuşmak için (Danışarak aktarma bölümü).",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Doğrudan aktar",
-          "desc": "Sağa ok simgesi. Çağrıyı hemen aktarır.",
+          "name": "Doğrudan",
+          "desc": "Çağrıyı hemen aktarır. Enter da aynı işi yapar.",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Rehber",
-          "desc": "Dahiliyi bilmiyorsanız kişiyi Rehber'den bulun (Rehberden aktarma bölümü).",
+          "name": "Anket",
+          "desc": "Arayanı memnuniyet anketine aktarır (Ankete aktarma bölümü).",
           "x": 0,
           "y": 0
         }
       ],
       "example": {
         "title": "Örnek",
-        "text": "Arayan fatura sorusu soruyor. Ali Veli “numaraya aktar” alanına Muhasebe'nin dahilisi 2105'i yazar ve Doğrudan aktar'a basar. Çağrı Muhasebe'ye geçer, Ali sıradaki çağrıya hazırdır."
+        "text": "Arayan fatura sorusu soruyor. Ali Veli aktarma alanına Muhasebe'nin dahilisi 2105'i yazar ve Enter'a basar. Çağrı Muhasebe'ye geçer, Ali sıradaki çağrıya hazırdır."
       },
-      "image": "img/tw_aktar_secim.jpg",
-      "imageAlt": "Aktarma butonları açık",
+      "image": "img/tw2_aktar.jpg",
+      "imageAlt": "Aktarma alanı",
       "bakedPins": true,
       "imageMax": 420,
       "imageSize": [
-        900,
-        936
+        684,
+        1146
       ]
     },
     {
       "id": "tw-danisarak",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Danışarak aktarma",
       "intro": "Danışarak aktarmada çağrıyı göndermeden önce aktaracağınız kişiyle konuşursunuz. Arayan bu sırada beklemede kalır ve sizi duymaz.",
       "steps": [
         {
-          "title": "“numaraya aktar” alanına dahiliyi yazın",
+          "title": "Aktarma alanına dahiliyi yazın",
           "text": "Ya da Rehber'den seçin."
         },
         {
-          "title": "Karışık ok simgesine (Danışarak aktar) basın",
-          "text": "Arayan beklemeye alınır (simge “Beklemeden çık” olur) ve aktaracağınız kişi aranır. Panelin altında yeni butonlar çıkar."
+          "title": "Danışarak'a basın",
+          "text": "Arayan beklemeye alınır ve aktaracağınız kişi aranır (varsayılan kısayol F6)."
         },
         {
           "title": "Aktaracağınız kişiyle konuşun",
-          "text": "Konuyu kısaca anlatın. Bu görüşmenin mikrofonunu ve bekletmesini alttaki ilk iki simgeyle ayrıca yönetebilirsiniz."
+          "text": "Danışılan hat satırındaki mikrofon ve beklet düğmeleri bu ikinci görüşme içindir."
         },
         {
-          "title": "Onay simgesine (Aktarmayı tamamla) basın",
+          "title": "Tamamla'ya basın",
           "text": "Arayan o kişiye bağlanır ve siz görüşmeden çıkarsınız."
         },
         {
-          "title": "Kişi uygun değilse × simgesine (Aktarmaktan vazgeç) basın",
-          "text": "Aktarma iptal olur, arayanla görüşmeye geri dönersiniz."
+          "title": "Kişi uygun değilse Vazgeç'e basın",
+          "text": "Aktarma iptal olur, arayanla görüşmeye geri dönersiniz (varsayılan kısayol F7)."
         }
       ],
       "items": [
         {
-          "name": "Arayan beklemede",
-          "desc": "Danışırken arayan beklemededir; bu simge “Beklemeden çık” görünür.",
+          "name": "Aktarılan numara",
+          "desc": "Danıştığınız kişinin dahilisi ya da numarası.",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Aktarma görüşmesinin mikrofonu ve bekletmesi",
+          "name": "Danışılan hat",
           "desc": "Aktaracağınız kişiyle yaptığınız ikinci görüşme için mikrofon ve beklet.",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Aktarmaktan vazgeç",
-          "desc": "× simgesi. Aktarmayı iptal eder.",
-          "x": 0,
-          "y": 0
-        },
-        {
           "name": "Konferans",
-          "desc": "Kişiler simgesi. Arayanı da görüşmeye katar (Konferans bölümü).",
+          "desc": "Arayanı da görüşmeye katar (Konferans bölümü).",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Aktarmayı tamamla",
-          "desc": "Onay simgesi. Arayanı bağlar ve sizi görüşmeden çıkarır.",
+          "name": "Tamamla",
+          "desc": "Arayanı bağlar ve sizi görüşmeden çıkarır.",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "name": "Vazgeç",
+          "desc": "Aktarmayı iptal eder, arayana dönersiniz.",
           "x": 0,
           "y": 0
         }
@@ -3742,19 +3782,19 @@
         "title": "Örnek",
         "text": "Ayşe Yılmaz fatura itirazı için arıyor. Ali Veli Danışarak aktar ile Muhasebe'den Hakan Yurt'u arar. Ayşe Hanım bu sırada bekleme müziği dinler. Hakan Bey “bağla” deyince Ali Aktarmayı tamamla'ya basar ve görüşmeden çıkar."
       },
-      "image": "img/tw_danisarak.jpg",
-      "imageAlt": "Danışarak aktarma sürerken panel",
+      "image": "img/tw2_danisarak.jpg",
+      "imageAlt": "Danışarak aktarma sırasında teleweb",
       "bakedPins": true,
       "imageMax": 420,
       "imageSize": [
-        900,
-        1028
+        684,
+        1187
       ]
     },
     {
       "id": "tw-rehber-aktar",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Rehberden aktarma",
       "intro": "Görüşme sırasında Rehber'i açtığınızda alttaki butonlar aktarma butonlarına dönüşür. Dahiliyi bilmediğiniz kişilere bu yolla aktarın.",
       "image": "img/tw_rehber_aktar.jpg",
@@ -3763,7 +3803,7 @@
       "imageMax": 640,
       "steps": [
         {
-          "title": "Görüşme sırasında paneldeki Rehber simgesine basın",
+          "title": "Görüşme sırasında teleweb'deki Rehber düğmesine basın",
           "text": "Arayan hattadır."
         },
         {
@@ -3815,17 +3855,17 @@
     {
       "id": "tw-konferans",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Konferans (üçlü görüşme)",
-      "intro": "Konferansta arayan, siz ve üçüncü kişi aynı görüşmede konuşursunuz. Konferans, danışarak aktarmanın içinden başlatılır. Yetkiniz yoksa Konferans simgesi görünmez.",
+      "intro": "Konferansta arayan, siz ve üçüncü kişi aynı görüşmede konuşursunuz. Konferans, danışarak aktarmanın içinden başlatılır. Yetkiniz yoksa Konferans düğmesi görünmez.",
       "steps": [
         {
           "title": "Danışarak aktarmayı başlatın",
-          "text": "Üçüncü kişinin dahilisini yazıp karışık ok simgesine basın."
+          "text": "Üçüncü kişinin dahilisini yazıp Danışarak'a basın."
         },
         {
-          "title": "Üçüncü kişi açınca kişiler simgesine (Konferans) basın",
-          "text": "Arayan da görüşmeye katılır; simge yeşil olur ve “Konferans aktif” yazar."
+          "title": "Üçüncü kişi açınca Konferans'a basın",
+          "text": "Arayan da görüşmeye katılır; düğme “Konferansta” olur."
         },
         {
           "title": "Birlikte konuşun",
@@ -3833,24 +3873,24 @@
         },
         {
           "title": "Görüşmeden siz çıkmak isterseniz",
-          "text": "Onay simgesine (Aktarmayı tamamla) basın; arayan ile üçüncü kişi görüşmeye devam eder. Herkesle birlikte bitirmek için Kapat'a basın."
+          "text": "Tamamla'ya basın; arayan ile üçüncü kişi görüşmeye devam eder. Herkesle birlikte bitirmek için Görüşmeyi bitir'e basın."
         }
       ],
       "items": [
         {
-          "name": "Konferans aktif",
-          "desc": "Yeşil kişiler simgesi; üç kişi aynı görüşmedesiniz.",
+          "name": "Konferansta",
+          "desc": "Üç kişi aynı görüşmedesiniz.",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Aktarmayı tamamla",
+          "name": "Tamamla",
           "desc": "Siz çıkarsınız, diğer ikisi konuşmaya devam eder.",
           "x": 0,
           "y": 0
         },
         {
-          "name": "Kapat",
+          "name": "Görüşmeyi bitir",
           "desc": "Görüşmeyi herkes için bitirir.",
           "x": 0,
           "y": 0
@@ -3858,21 +3898,21 @@
       ],
       "example": {
         "title": "Örnek",
-        "text": "Hasta tahlil sonucunu soruyor ama yorumu doktordan duymak istiyor. Ali Veli laboratuvardaki Elif Demir'i danışarak arar, Konferans'a basar ve üçü birlikte konuşur. Ali, Elif Hanım hastayla konuşmaya başlayınca Aktarmayı tamamla ile görüşmeden çıkar."
+        "text": "Hasta tahlil sonucunu soruyor ama yorumu doktordan duymak istiyor. Ali Veli laboratuvardaki Elif Demir'i danışarak arar, Konferans'a basar ve üçü birlikte konuşur. Ali, Elif Hanım hastayla konuşmaya başlayınca Tamamla ile görüşmeden çıkar."
       },
-      "image": "img/tw_konferans.jpg",
-      "imageAlt": "Konferans açıkken panel",
+      "image": "img/tw2_konferans.jpg",
+      "imageAlt": "Konferans açıkken teleweb",
       "bakedPins": true,
       "imageMax": 420,
       "imageSize": [
-        900,
-        936
+        684,
+        1187
       ]
     },
     {
       "id": "tw-anket",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Ankete aktarma",
       "intro": "Görüşme sonunda arayanı çağrı sonrası memnuniyet anketine yönlendirebilirsiniz. Anket, arayana sesli olarak sorulur ve sonuçlar süpervizörün raporlarına düşer.",
       "steps": [
@@ -3881,35 +3921,43 @@
           "text": "Örneğin: “Görüşmemizi değerlendirmeniz için sizi kısa bir ankete aktarıyorum.”"
         },
         {
-          "title": "Ankete Aktar simgesine basın",
+          "title": "Aktarma alanındaki Anket düğmesine basın",
           "text": "Arayan ankete bağlanır, siz görüşmeden çıkarsınız."
         },
         {
-          "title": "Simgenin rengine dikkat edin",
-          "text": "Arayan sesli menüde ankete katılmayı kabul ettiyse simge “Ankete katılmak istiyor”, reddettiyse “Ankete katılmak istemiyor” durumunu gösterir."
+          "title": "İşarete dikkat edin",
+          "text": "Arayan sesli menüde ankete katılmayı kabul ettiyse Aktar düğmesinde işaret çıkar ve Anket düğmesi “Ankete katılmak istiyor” durumunu gösterir; reddettiyse “Ankete katılmak istemiyor”."
         }
       ],
       "items": [
         {
           "name": "Ankete aktarım zorunluysa",
-          "desc": "Arayan ankete katılmayı onayladıysa Kapat butonu çalışmaz ve “Vatandaş ankete katılmayı onayladı, Ankete Aktar butonunu kullanın” uyarısı çıkar. Görüşmeyi Ankete Aktar ile bitirin."
+          "desc": "Arayan ankete katılmayı onayladıysa Görüşmeyi bitir düğmesi pasif olur ve “Vatandaş ankete katılmayı onayladı, Anket düğmesini kullanın” uyarısı çıkar. Görüşmeyi Anket ile bitirin."
         }
       ]
     },
     {
       "id": "sonuc-kodlari",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Çağrı sonuç kodları",
       "intro": "Her görüşmeyi bir sonuç koduyla kapatırsınız. Sonuç kodu, çağrının neden ve nasıl bittiğini raporlara taşır. Kodlar kurumunuz tarafından tanımlanır.",
       "items": [
         {
-          "name": "Sonuç kodu seçimi",
-          "desc": "Görüşme bitince panelde “Çağrı sonuç kodu seçin.” uyarısı çıkar. Listeden uygun kodu seçin."
+          "name": "Çağrı sonucu penceresi",
+          "desc": "Görüşme bitince “Görüşme nasıl sonuçlandı? Uygun sonucu seçip kaydedin.” penceresi açılır."
         },
         {
-          "name": "Tüm çağrı sonuç kodları",
-          "desc": "Sık kullanılanlar dışındaki kodların tamamını açar."
+          "name": "Sık kullanılanlar",
+          "desc": "En çok seçtiğiniz kodlar üstte; tek tıkla kaydedilir."
+        },
+        {
+          "name": "Sonuç kodları ve alt sonuç",
+          "desc": "Diğer kodları listeden seçin; varsa alt sonucu da seçip Kaydet'e basın."
+        },
+        {
+          "name": "Geri arama",
+          "desc": "Geri arama gerektiren kodlarda “Ne zaman tekrar aransın?” sorusu çıkar; zamanı seçin."
         },
         {
           "name": "Seçmezseniz",
@@ -3949,107 +3997,129 @@
     {
       "id": "tw-ayarlar",
       "group": "teleweb",
-      "updated": "2026-10-09",
-      "title": "Kısa yollar, ses ve bağlantı ayarları",
-      "intro": "Paneldeki “i” simgesi (Klavye kısa yolları) bir pencere açar. Bu pencerede kısa yollar, bağlantı testi ve ses ayarları bulunur.",
+      "updated": "2026-11-30",
+      "title": "Kısayollar, ses ve bağlantı ayarları",
+      "intro": "⋯ menüsündeki Ayarlar ve kısayollar penceresinde klavye kısayollarınız, bağlantı testi ve ses ayarlarına geçiş bulunur. Kısayolları kendinize göre değiştirebilirsiniz; değişiklik yalnız sizin için geçerlidir ve hemen kaydedilir.",
       "items": [
         {
-          "name": "Klavye kısa yolları",
-          "desc": "F2, F3, F6, F7, F8, F9, F10, Enter ve Esc tuşlarına; aramadan önce, telefon çalarken ve telefon açıldıktan sonra yapılacak işlemler atanabilir. Atamaları süpervizör kuyruk ayarlarından yapar; siz bu pencerede hangi tuşun ne yaptığını görürsünüz."
+          "name": "Klavye kısayolları",
+          "desc": "Üç grup: Aramadan önce, Telefon çalarken, Görüşmede. Değiştirmek için tuşa tıklayıp yenisine basın; + ile aynı işleme ikinci tuş ekleyin; silmek için tuşa tıklayıp ⌫'ya basın. Kullanılabilen tuşlar: Enter, Esc, F2, F3, F6–F10. Birim ayarına dön ile birimin varsayılanlarına dönersiniz."
         },
         {
           "name": "Bağlantı testi",
-          "desc": "En yüksek ping, ortalama ping, standart sapma ve sunucu yanıt süresini ölçer. Ses kesiliyorsa sonucu Bilgi İşlem ile paylaşın."
+          "desc": "Sunucu yanıt süresini, ortalama ve en yüksek gecikmeyi ölçer. Ses kesiliyorsa sonucu Bilgi İşlem ile paylaşın."
         },
         {
-          "name": "Gelen Çağrı Sesi / Çağrı Kapanış Sesi",
-          "desc": "Zil sesini (Klasik, Hangouts, Marimba ya da kendi yüklediğiniz ses) ve görüşme bitince çalan sesi seçer. Dinle ile deneyebilirsiniz."
+          "name": "Ses sorunu bildir",
+          "desc": "Görüşmedeki ses sorununu kayıt ve ölçümlerle ekibe iletir."
+        },
+        {
+          "name": "Sesler ve karşılama",
+          "desc": "⋯ menüsünden ya da bu pencereden açılır: zil sesi (Klasik, Hangouts, Marimba ya da kendi sesiniz), ses düzeyi, kapanış sesi, karşılama kaydı (yetkiyle) ve mikrofon/kulaklık seçimi. Dokunduğunuz seçenek çalar ve hemen kaydedilir."
         },
         {
           "name": "Mikrofon / Kulaklık",
-          "desc": "Görüşmede kullanılacak mikrofonu ve kulaklığı seçer. Ses gelmiyor ya da karşı taraf sizi duymuyorsa önce buradan doğru cihazı seçin."
-        },
-        {
-          "name": "Çağrı Karşılama Sesi",
-          "desc": "Çağrıyı açtığınızda arayana otomatik çalınacak karşılama kaydı."
-        },
-        {
-          "name": "Ses Seviyesi",
-          "desc": "Panelin ses seviyesi. Değiştirdikten sonra Kaydet'e basın."
+          "desc": "Sesler ve karşılama'nın en altında. Ses gelmiyor ya da karşı taraf sizi duymuyorsa önce buradan doğru cihazı seçin."
         }
       ],
       "example": {
-        "title": "Örnek kısa yol tablosu",
+        "title": "Varsayılan kısayollar (birim ayarına göre değişebilir)",
         "head": [
           "Tuş",
+          "Aramadan önce",
           "Telefon çalarken",
-          "Telefon açıldıktan sonra"
+          "Görüşmede"
         ],
         "rows": [
           [
+            "Enter",
+            "Numarayı ara",
+            "Aramayı cevapla",
+            "Doğrudan aktar"
+          ],
+          [
             "F2",
+            "—",
             "Aramayı cevapla",
             "—"
           ],
           [
             "F3",
+            "—",
             "Aramayı sonlandır",
-            "Aramayı sonlandır"
+            "—"
           ],
           [
             "F6",
             "—",
-            "Beklemeye al/çık"
+            "—",
+            "Danışarak aktar"
           ],
           [
             "F7",
             "—",
-            "Mikrofonun sesini aç/kapat"
+            "—",
+            "Danışarak aktarmadan vazgeç"
           ],
           [
             "F8",
+            "—",
             "—",
             "Doğrudan aktar"
           ],
           [
             "F9",
             "—",
-            "Danışarak aktar"
+            "—",
+            "Mikrofonu aç / kapat"
           ],
           [
-            "Esc",
+            "F10",
             "—",
-            "Danışarak aktarmadan vazgeç"
+            "—",
+            "Aramayı sonlandır"
           ]
         ]
-      }
+      },
+      "image": "img/tw2_ayarlar.jpg",
+      "imageAlt": "Ayarlar ve kısayollar penceresi",
+      "bakedPins": true,
+      "imageMax": 520,
+      "imageSize": [
+        944,
+        1624
+      ]
     },
     {
       "id": "tw-sorun",
       "group": "teleweb",
-      "updated": "2026-10-09",
+      "updated": "2026-11-30",
       "title": "Sorun giderme",
       "intro": "Telefon panelinde sık karşılaşılan durumlar ve yapmanız gerekenler.",
       "items": [
         {
           "name": "Panel ekrana gelmiyor",
-          "desc": "Tarayıcıda ulakBELL için bildirim izni kapalıdır. Teleweb'i açma bölümündeki adımları uygulayın ve sayfayı yenileyin."
+          "desc": "Tarayıcıda ulakBELL için bildirim izni kapalı olabilir. Teleweb'i açma bölümündeki adımları uygulayın ve sayfayı yenileyin. Teleweb açılamazsa sağ altta nedenini anlatan bir kutu çıkar."
         },
         {
           "name": "Karşı taraf beni duymuyor",
-          "desc": "Tarayıcıda mikrofon izninin açık olduğunu, panelde mikrofonun kapalı olmadığını ve “i” penceresinde doğru mikrofonun seçili olduğunu kontrol edin."
+          "desc": "Tarayıcıda mikrofon izninin açık olduğunu, Sessiz düğmesinin açık olmadığını ve ⋯ › Sesler ve karşılama'da doğru mikrofonun seçili olduğunu kontrol edin."
         },
         {
           "name": "Ben karşı tarafı duymuyorum",
-          "desc": "“i” penceresinde doğru kulaklığı seçin ve ses seviyesini kontrol edin."
+          "desc": "⋯ › Sesler ve karşılama'da doğru kulaklığı seçin ve ses seviyesini kontrol edin."
         },
         {
           "name": "Ses kesik kesik geliyor",
-          "desc": "Panelde zayıf bağlantı simgesi görünüyorsa internetiniz yavaştır. Kablolu bağlantıya geçin, bağlantı testini çalıştırıp sonucu Bilgi İşlem'e iletin."
+          "desc": "Teleweb'de zayıf bağlantı simgesi görünüyorsa internetiniz yavaştır. Kablolu bağlantıya geçin, bağlantı testini çalıştırıp sonucu Bilgi İşlem'e iletin."
         },
         {
           "name": "Çağrı gelmiyor",
-          "desc": "Durumunuzun Müsait olduğunu ve panelin açık olduğunu kontrol edin. Sistem sizi cevapsız çağrı ya da sonuç kodu yüzünden molaya aldıysa yeniden Müsait'e geçin."
+          "desc": "Durumunuzun Müsait olduğunu ve teleweb'in açık olduğunu kontrol edin. Sistem sizi cevapsız çağrı ya da sonuç kodu yüzünden molaya aldıysa yeniden Müsait'e geçin."
+        },
+        {
+          "name": "Kulaklık düğmeleri çalışmıyor",
+          "desc": "⋯ › Kulaklık düğmeleri anahtarının açık olduğunu kontrol edin (yalnız Chrome ve Edge). Anahtar açılmıyorsa kulaklığı başka bir sekme ya da program kullanıyor olabilir."
         }
       ],
       "example": {
