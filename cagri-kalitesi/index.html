@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ulakBELL Çağrı Kalitesi: çağrılarınızı kendi formunuza göre yapay zekâ puanlar, her puanın dayandığı cümle görünür.">
+<meta name="robots" content="noindex">
+<title>Çağrı Kalitesi | ulakBELL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Düzen: lacivert kurumsal dünya; kahraman bölümünde canlı puanlanan çağrı, ardından ürün ekranlarının çizimleri, yeşil kapanış bandı. Tek görünüm (lacivert), iki temada da aynı. */
+:root{
+  --navy:#031A3A; --navy-2:#082650; --navy-3:#0F3266; --line:rgba(183,219,102,.18); --line-soft:rgba(255,255,255,.08);
+  --green:#B7DB66; --green-2:#CEF46A; --white:#FFFFFF; --fog:#B9C6DA; --dim:#7F91AD;
+  --amber:#FFB86B; --amber-bg:rgba(255,184,107,.12);
+  --display:"Sora",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--navy)}
+body{background:var(--navy);color:var(--white);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+.in{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.hl{color:var(--green)}
+.logo{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.01em}
+.logo b{color:var(--green)}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:.68rem;letter-spacing:.06em;color:var(--fog);margin-top:-2px}
+
+/* ---------- Kahraman ---------- */
+.hero{position:relative;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:96px;overflow:hidden;
+  background:
+    radial-gradient(900px 520px at 85% 10%,rgba(183,219,102,.16),transparent 60%),
+    radial-gradient(700px 500px at 0% 100%,rgba(15,50,102,.9),transparent 70%),
+    var(--navy)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 70%);pointer-events:none}
+.nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:72px}
+.pill{font-size:.78rem;font-weight:600;padding:6px 14px;border-radius:99px;border:1px solid var(--line);color:var(--green);background:rgba(183,219,102,.06);white-space:nowrap}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:800;letter-spacing:-.035em}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.16em;background:var(--green);border-radius:4px;z-index:-1;opacity:.9;transform-origin:left;animation:draw 1s .4s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .u{z-index:0;color:var(--white)}
+.lead{margin-top:24px;font-size:1.15rem;color:var(--fog);max-width:52ch}
+.hero-points{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px}
+.hero-points span{font-size:.85rem;padding:8px 14px;border-radius:10px;background:var(--navy-2);border:1px solid var(--line-soft);color:var(--fog)}
+.hero-points b{color:var(--white);font-weight:600}
+
+/* Canlı çağrı kartı */
+.live{position:relative;background:linear-gradient(180deg,var(--navy-2),#061f44);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 6px rgba(183,219,102,.04)}
+.live-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--green);color:var(--navy);display:grid;place-items:center;font-family:var(--display);font-weight:800;flex:none}
+.who-t{min-width:0}
+.who-t strong{display:block;font-size:.95rem}
+.who-t span{font-size:.78rem;color:var(--dim)}
+.rec{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.72rem;color:var(--green)}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite}
+.wave{display:flex;align-items:center;gap:3px;height:56px;margin-bottom:18px}
+.wave span{flex:1;border-radius:3px;background:var(--navy-3);min-width:2px}
+.wave span.on{background:var(--green)}
+.wave span.warn{background:var(--amber)}
+.score-row{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.ring{position:relative;width:118px;height:118px}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1}
+.ring .num small{display:block;font-size:.7rem;font-weight:600;color:var(--dim);margin-top:4px;letter-spacing:.06em}
+.ring circle.arc{animation:ring 1.6s .3s cubic-bezier(.2,.8,.2,1) both}
+.checks{display:flex;flex-direction:column;gap:8px;min-width:0}
+.chk{display:flex;align-items:center;gap:10px;font-size:.86rem;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);animation:rise .6s both}
+.chk:nth-child(1){animation-delay:.5s}.chk:nth-child(2){animation-delay:.7s}.chk:nth-child(3){animation-delay:.9s}.chk:nth-child(4){animation-delay:1.1s}
+.chk .d{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;flex:none;font-size:.75rem;font-weight:800;background:var(--green);color:var(--navy)}
+.chk.x .d{background:var(--amber);color:var(--navy)}
+.chk .t{flex:1;min-width:0}
+.chk .p{font-family:var(--mono);font-size:.76rem;color:var(--dim);white-space:nowrap}
+.quote{margin-top:16px;padding:12px 14px;border-left:3px solid var(--green);background:rgba(183,219,102,.07);border-radius:0 10px 10px 0;font-size:.84rem;color:var(--fog)}
+.quote b{color:var(--green);font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.08em;display:block;margin-bottom:2px}
+.float{position:absolute;right:-14px;top:-18px;background:var(--green);color:var(--navy);font-weight:700;font-size:.78rem;padding:8px 12px;border-radius:12px;box-shadow:0 12px 30px -10px rgba(183,219,102,.6);animation:bob 4s ease-in-out infinite}
+
+/* ---------- Bant ---------- */
+.band{border-block:1px solid var(--line-soft);background:#021430}
+.band .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:28px}
+.band div.k{padding:4px 20px;border-left:1px solid var(--line-soft)}
+.band div.k:first-child{border-left:0;padding-left:0}
+.band strong{display:block;font-family:var(--display);font-size:1.5rem;font-weight:800;color:var(--green)}
+.band span{font-size:.86rem;color:var(--fog)}
+
+/* ---------- Bölümler ---------- */
+section.s{padding-block:110px}
+.s-head{display:flex;flex-direction:column;gap:14px;max-width:720px;margin-bottom:56px}
+.s-head h2{font-size:clamp(1.9rem,3.8vw,3rem);font-weight:800;letter-spacing:-.03em}
+.s-head p{color:var(--fog);font-size:1.08rem;max-width:60ch}
+
+/* Ekran vitrini */
+.showcase{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.panel{background:var(--navy-2);border:1px solid var(--line-soft);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px;min-width:0;position:relative;overflow:hidden}
+.panel.wide{grid-column:span 7}.panel.narrow{grid-column:span 5}.panel.full{grid-column:span 12}
+.panel-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.panel-h h3{font-size:1.25rem;font-weight:700}
+.panel-h .for{font-size:.78rem;color:var(--dim);margin-top:4px}
+.tagg{font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:99px;background:rgba(183,219,102,.1);color:var(--green);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi{background:var(--navy);border:1px solid var(--line-soft);border-radius:14px;padding:14px}
+.kpi span{font-size:.74rem;color:var(--dim);display:block}
+.kpi strong{font-family:var(--display);font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:.74rem;color:var(--green)}
+.chart{background:var(--navy);border:1px solid var(--line-soft);border-radius:14px;padding:14px 14px 8px}
+.chart-t{display:flex;justify-content:space-between;font-size:.76rem;color:var(--dim);margin-bottom:6px}
+.chart svg{width:100%;height:auto;display:block}
+.attn{display:flex;flex-direction:column;gap:8px}
+.attn div{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--fog)}
+.attn i{width:8px;height:8px;border-radius:50%;background:var(--amber);margin-top:7px;flex:none}
+.ask{display:flex;align-items:center;gap:10px;background:var(--navy);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.88rem;color:var(--fog)}
+.ask b{margin-left:auto;background:var(--green);color:var(--navy);border-radius:9px;padding:6px 12px;font-size:.78rem;white-space:nowrap}
+
+.team{display:flex;flex-direction:column;gap:12px}
+.agent{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center}
+.agent .av{width:34px;height:34px;border-radius:50%;background:var(--navy-3);display:grid;place-items:center;font-size:.75rem;font-weight:700;color:var(--fog)}
+.agent .nm{font-size:.88rem;min-width:0}
+.agent .nm small{display:block;color:var(--dim);font-size:.74rem}
+.bar{height:6px;border-radius:99px;background:var(--navy);margin-top:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--green)}
+.bar.low i{background:var(--amber)}
+.bar::after{content:"";position:absolute;top:-2px;bottom:-2px;left:80%;width:2px;background:var(--white);opacity:.5}
+.agent .sc{font-family:var(--display);font-weight:800;font-variant-numeric:tabular-nums}
+.agent .sc.low{color:var(--amber)}
+.todo{display:flex;flex-wrap:wrap;gap:8px}
+.todo span{font-size:.78rem;padding:6px 10px;border-radius:9px;background:var(--navy);border:1px solid var(--line-soft);color:var(--fog)}
+.todo b{color:var(--white)}
+
+/* Döküm */
+.call-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+.transcript{display:flex;flex-direction:column;gap:10px;min-width:0}
+.line{display:grid;grid-template-columns:62px 1fr;gap:12px;font-size:.88rem;align-items:baseline}
+.line .r{font-family:var(--mono);font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.line .x{color:var(--fog);min-width:0}
+.line mark{background:rgba(183,219,102,.18);color:var(--white);border-bottom:2px solid var(--green);padding:1px 3px;border-radius:3px}
+.line mark.m{background:var(--amber-bg);border-bottom-color:var(--amber)}
+.crit{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ci{border:1px solid var(--line-soft);background:var(--navy);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.ci-h{display:flex;justify-content:space-between;gap:8px;font-size:.88rem;font-weight:600}
+.ci-h span{font-family:var(--mono);font-weight:500;color:var(--green);white-space:nowrap}
+.ci.m .ci-h span{color:var(--amber)}
+.ci p{font-size:.8rem;color:var(--dim)}
+.ci.m{border-color:rgba(255,184,107,.35)}
+.coach{font-size:.8rem;color:var(--navy);background:var(--green);border-radius:10px;padding:10px 12px;font-weight:500}
+
+/* Akış */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative;counter-reset:s}
+.flow::before{content:"";position:absolute;top:27px;left:28px;right:28px;height:2px;background:linear-gradient(90deg,var(--green),rgba(183,219,102,.15))}
+.flow li{position:relative;counter-increment:s;display:flex;flex-direction:column;gap:12px}
+.flow li::before{content:counter(s,decimal-leading-zero);width:56px;height:56px;border-radius:16px;background:var(--navy);border:2px solid var(--green);color:var(--green);display:grid;place-items:center;font-family:var(--mono);font-weight:500;position:relative}
+.flow li:first-child::before{background:var(--green);color:var(--navy)}
+.flow h3{font-size:1.1rem;font-weight:700}
+.flow p{font-size:.9rem;color:var(--fog)}
+
+/* Güven */
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tr{padding:26px 22px;border-radius:18px;background:linear-gradient(180deg,var(--navy-2),transparent);border:1px solid var(--line-soft);display:flex;flex-direction:column;gap:12px}
+.tr svg{width:40px;height:40px}
+.tr h3{font-size:1.02rem;font-weight:700}
+.tr p{font-size:.88rem;color:var(--fog)}
+
+/* Kapanış */
+.cta{background:var(--green);color:var(--navy);position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:-260px;border-radius:50%;border:80px solid rgba(3,26,58,.07)}
+.cta .in{position:relative;padding-block:96px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.cta h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;letter-spacing:-.03em}
+.cta p{margin-top:16px;font-size:1.05rem;max-width:48ch;color:#16325c}
+.req{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.req li{display:flex;gap:14px;align-items:center;background:var(--navy);color:var(--white);border-radius:14px;padding:16px 18px;font-weight:500}
+.req li i{width:28px;height:28px;border-radius:8px;background:var(--green);color:var(--navy);display:grid;place-items:center;font-style:normal;font-weight:800;flex:none}
+footer{background:var(--navy);padding-block:32px;border-top:1px solid var(--line-soft)}
+footer .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--dim)}
+
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ring{from{stroke-dashoffset:339.3}}
+@keyframes rise{from{transform:translateY(8px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+@media (max-width:980px){
+  .hero-grid,.call-grid,.cta .in{grid-template-columns:1fr}
+  .panel.wide,.panel.narrow{grid-column:span 12}
+  .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+  .flow::before{display:none}
+  .band .in{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+  .band div.k:nth-child(3){border-left:0;padding-left:0}
+}
+@media (max-width:560px){
+  .nav{margin-bottom:44px}
+  .hero{padding-bottom:64px}
+  section.s{padding-block:72px}
+  .trust,.flow{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpis .kpi:last-child{grid-column:span 2}
+  .score-row{grid-template-columns:1fr;justify-items:center}
+  .checks{width:100%}
+  .float{right:8px}
+  .line{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <nav class="nav">
+      <div class="logo">ulak<b>BELL</b><small>iletişim yönetim sistemi</small></div>
+      <span class="pill">Yeni modül</span>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Çağrı Kalitesi</span>
+        <h1 style="margin-top:16px">Her çağrı, <span class="u">aynı ölçüyle</span> değerlendirilir.</h1>
+        <p class="lead">Konuşmaları sizin değerlendirme formunuza göre yapay zekâ puanlar. Yöneticiler birkaç kayda bakıp tahmin yürütmez; bütün çağrıların tablosunu görür. Temsilci de puanın hangi cümleye dayandığını görür.</p>
+        <div class="hero-points">
+          <span><b>Kanıtlı</b> puan</span>
+          <span><b>Sizin</b> formunuz</span>
+          <span><b>Kendi</b> ulakBELL'inizde</span>
+        </div>
+      </div>
+
+      <div class="live" aria-label="Örnek: puanlanan bir çağrı">
+        <span class="float">+ Koçluk önerisi hazır</span>
+        <div class="live-top">
+          <div class="who">
+            <div class="avatar">AK</div>
+            <div class="who-t"><strong>Ayşe K. · Gelen çağrı</strong><span>Randevu değişikliği · 4:12</span></div>
+          </div>
+          <span class="rec"><i></i>PUANLANDI</span>
+        </div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <div class="score-row">
+          <div class="ring">
+            <svg width="118" height="118" viewBox="0 0 118 118" aria-hidden="true">
+              <circle cx="59" cy="59" r="54" fill="none" stroke="#0F3266" stroke-width="9"/>
+              <circle class="arc" cx="59" cy="59" r="54" fill="none" stroke="#B7DB66" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="47.5"/>
+            </svg>
+            <div class="num"><div>86<small>/ 100</small></div></div>
+          </div>
+          <div class="checks">
+            <div class="chk"><span class="d">✓</span><span class="t">Kurum adıyla karşılama</span><span class="p">10/10</span></div>
+            <div class="chk"><span class="d">✓</span><span class="t">Talep teyidi</span><span class="p">15/15</span></div>
+            <div class="chk"><span class="d">✓</span><span class="t">Doğru bilgi</span><span class="p">20/20</span></div>
+            <div class="chk x"><span class="d">!</span><span class="t">Başka ihtiyaç sorusu</span><span class="p">0/10</span></div>
+          </div>
+        </div>
+        <div class="quote"><b>KANIT · 00:41</b>“Perşembe 14:30 randevunuzu cumaya alıyorum, doğru mu?”</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="in">
+    <div class="k"><strong>Tüm çağrılar</strong><span>örnekleme değil, kaydı olan her çağrı</span></div>
+    <div class="k"><strong>Her saat</strong><span>yeni çağrılar kendiliğinden puanlanır</span></div>
+    <div class="k"><strong>Cümle cümle</strong><span>her puanın dayanağı dökümde</span></div>
+    <div class="k"><strong>Tek giriş</strong><span>ayrı sistem, ayrı şifre yok</span></div>
+  </div>
+</div>
+
+<section class="s">
+  <div class="in">
+    <div class="s-head">
+      <span class="eyebrow">Ekranlar</span>
+      <h2>Yönetici de, temsilci de <span class="hl">aradığını</span> tek bakışta bulur.</h2>
+      <p>Üç sekme: üst yönetim için Özet, çağrı merkezi yöneticisi için Ekip, ayrıntı için Çağrılar.</p>
+    </div>
+
+    <div class="showcase">
+      <article class="panel wide">
+        <div class="panel-h"><div><h3>Özet</h3><div class="for">Üst yönetim için</div></div><span class="tagg">SON 30 GÜN</span></div>
+        <div class="kpis">
+          <div class="kpi"><span>Hizmet kalitesi</span><strong>86</strong> <em>▲ 4</em></div>
+          <div class="kpi"><span>İlk aramada çözüm</span><strong>%78</strong> <em>▲ 2</em></div>
+          <div class="kpi"><span>Memnun ayrılan</span><strong>%91</strong> <em>▲ 1</em></div>
+        </div>
+        <div class="chart">
+          <div class="chart-t"><span>8 haftalık eğilim</span><span>hedef 85</span></div>
+          <svg viewBox="0 0 400 110" aria-label="8 haftalık kalite eğilimi, 78'den 86'ya">
+            <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B7DB66" stop-opacity=".35"/><stop offset="1" stop-color="#B7DB66" stop-opacity="0"/></linearGradient></defs>
+            <line x1="0" x2="400" y1="34" y2="34" stroke="#FFFFFF" stroke-opacity=".25" stroke-dasharray="4 5"/>
+            <path d="M10 82 L64 74 L118 78 L172 62 L226 56 L280 48 L334 40 L388 28 L388 108 L10 108 Z" fill="url(#g)"/>
+            <path d="M10 82 L64 74 L118 78 L172 62 L226 56 L280 48 L334 40 L388 28" fill="none" stroke="#B7DB66" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="388" cy="28" r="6" fill="#B7DB66"/><circle cx="388" cy="28" r="11" fill="none" stroke="#B7DB66" stroke-opacity=".4"/>
+          </svg>
+        </div>
+        <div class="attn">
+          <div><i></i>Kapanışta “başka ihtiyaç” sorusu 3 haftadır düşüyor.</div>
+          <div><i></i>Çözülmeden 48 saat içinde tekrar arayan 12 kişi var.</div>
+        </div>
+        <div class="ask">Bu ay en çok hangi konuda şikâyet geldi?<b>Sor</b></div>
+      </article>
+
+      <article class="panel narrow">
+        <div class="panel-h"><div><h3>Ekip</h3><div class="for">Çağrı merkezi yöneticisi için</div></div><span class="tagg">HEDEF 80</span></div>
+        <div class="todo"><span><b>2</b> kritik ihlal</span><span><b>3</b> bekleyen itiraz</span><span><b>12</b> tekrar arayan</span></div>
+        <div class="team">
+          <div class="agent"><div class="av">AK</div><div class="nm">Ayşe K.<small>en zayıf: kapanış</small><div class="bar"><i style="width:91%"></i></div></div><span class="sc">91</span></div>
+          <div class="agent"><div class="av">MD</div><div class="nm">Mehmet D.<small>en zayıf: teyit</small><div class="bar"><i style="width:87%"></i></div></div><span class="sc">87</span></div>
+          <div class="agent"><div class="av">ZT</div><div class="nm">Zeynep T.<small>en zayıf: bekletme</small><div class="bar"><i style="width:84%"></i></div></div><span class="sc">84</span></div>
+          <div class="agent"><div class="av">EY</div><div class="nm">Emre Y.<small>en zayıf: karşılama</small><div class="bar low"><i style="width:72%"></i></div></div><span class="sc low">72</span></div>
+        </div>
+      </article>
+
+      <article class="panel full">
+        <div class="panel-h"><div><h3>Çağrılar</h3><div class="for">Ses, döküm ve kriter kanıtı yan yana</div></div><span class="tagg">ÇAĞRI DETAYI</span></div>
+        <div class="call-grid">
+          <div class="transcript">
+            <div class="line"><span class="r">Temsilci</span><span class="x"><mark>İyi günler, ben Ayşe</mark>, size nasıl yardımcı olabilirim?</span></div>
+            <div class="line"><span class="r">Arayan</span><span class="x">Perşembe günkü randevumu değiştirmek istiyorum.</span></div>
+            <div class="line"><span class="r">Temsilci</span><span class="x">Tabii. <mark>Perşembe 14:30 randevunuzu cumaya alıyorum, doğru mu?</mark></span></div>
+            <div class="line"><span class="r">Arayan</span><span class="x">Evet, cuma uygun.</span></div>
+            <div class="line"><span class="r">Temsilci</span><span class="x">Randevunuz cuma 10:00'a alındı. <mark class="m">İyi günler dilerim.</mark></span></div>
+          </div>
+          <div class="crit">
+            <div class="ci"><div class="ci-h">Karşılama<span>10 / 10</span></div><p>Kurum ve isimle karşıladı.</p></div>
+            <div class="ci"><div class="ci-h">Talep teyidi<span>15 / 15</span></div><p>Tarih ve saati arayana doğrulattı.</p></div>
+            <div class="ci m"><div class="ci-h">Başka ihtiyaç sorusu<span>0 / 10</span></div><p>Kapanıştan önce sorulmadı.</p></div>
+            <div class="coach">Koçluk: Kapanıştan önce “Başka yardımcı olabileceğim bir konu var mı?” diye sorun.</div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p style="margin-top:18px;font-size:.8rem;color:var(--dim)">Ekran çizimleri örnek veriyle hazırlandı; adlar ve sayılar temsilidir.</p>
+  </div>
+</section>
+
+<section class="s" style="background:#021430;border-block:1px solid var(--line-soft)">
+  <div class="in">
+    <div class="s-head">
+      <span class="eyebrow">Nasıl çalışır</span>
+      <h2>Formdan karneye <span class="hl">dört adım</span>.</h2>
+    </div>
+    <ol class="flow">
+      <li><h3>Formu siz tanımlarsınız</h3><p>Kriterler, puanlar, kritik ve ceza kuralları, örnek cümleler. Gelen ve giden arama için ayrı form.</p></li>
+      <li><h3>Çağrılar puanlanır</h3><p>Kaydı olan cevaplanmış çağrılar her saat puanlanır. Tek bir çağrıyı elle de puanlatabilirsiniz.</p></li>
+      <li><h3>Kanıt doğrulanır</h3><p>Gösterilen cümle dökümde aranır. Bulunamazsa kriter puana katılmaz, çağrı incelemeye düşer.</p></li>
+      <li><h3>İtiraz ve kalibrasyon</h3><p>Temsilci itiraz eder, yönetici karar verir. Haftalık kalibrasyon yapay zekâ ile değerlendiricinin uyumunu ölçer.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s">
+  <div class="in">
+    <div class="s-head">
+      <span class="eyebrow">Güven</span>
+      <h2>Puan tartışılmaz, çünkü <span class="hl">dayanağı</span> ortada.</h2>
+    </div>
+    <div class="trust">
+      <div class="tr">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="6" y="9" width="28" height="22" rx="5" stroke="#B7DB66" stroke-width="2.5"/><path d="M6 16h28" stroke="#B7DB66" stroke-width="2.5"/><circle cx="12" cy="12.5" r="1.4" fill="#B7DB66"/></svg>
+        <h3>Verileriniz sizde</h3><p>Ayrı sistem ya da veritabanı yok. Her kurum yalnız kendi çağrılarını görür.</p>
+      </div>
+      <div class="tr">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="9" y="18" width="22" height="15" rx="4" stroke="#B7DB66" stroke-width="2.5"/><path d="M14 18v-4a6 6 0 0 1 12 0v4" stroke="#B7DB66" stroke-width="2.5"/></svg>
+        <h3>Yetkiyle sınırlı</h3><p>Ekranları yalnız yetkili yöneticiler açar. Ses için dinleme yetkisi gerekir, numaralar maskelenir.</p>
+      </div>
+      <div class="tr">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 6h13l7 7v21H11z" stroke="#B7DB66" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 21h10M16 27h7" stroke="#B7DB66" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>Form sürümüyle saklanır</h3><p>Formu değiştirseniz de eski puanlar hangi kurallarla verildiğini korur.</p>
+      </div>
+      <div class="tr">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 21l8 8 16-17" stroke="#B7DB66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Kural, yorum değil</h3><p>Koçluk yalnız form kriterlerinden çıkar. Özet uyarıları sayılardan kuralla üretilir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="in">
+    <div>
+      <h2>Kurumunuzda açalım.</h2>
+      <p>Modül ulakBELL'e eklendi ve ilk kurumda kullanılmaya başlandı. Müşteri temsilcinize ya da destek ekibimize yazmanız yeterli.</p>
+    </div>
+    <ul class="req">
+      <li><i>1</i>Çağrı kaydı ve konuşma metni (dikte) açık olsun</li>
+      <li><i>2</i>Değerlendirme formunuzu birlikte hazırlayalım</li>
+      <li><i>3</i>Yöneticilerinize Çağrı Kalitesi yetkisi verelim</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="in"><div class="logo" style="font-size:1.1rem">ulak<b>BELL</b></div><span>iletişim yönetim sistemi</span></div>
+</footer>
+
+<script>
+(function(){
+  var w=document.getElementById('wave'); if(!w) return;
+  var n=window.innerWidth<560?44:64, s=7;
+  function r(){s=(s*9301+49297)%233280;return s/233280}
+  for(var i=0;i<n;i++){
+    var b=document.createElement('span');
+    var h=18+Math.abs(Math.sin(i*.42))*55+r()*25;
+    b.style.height=Math.min(100,h)+'%';
+    if(i>8&&i<17||i>30&&i<38) b.className='on';
+    if(i>n-8&&i<n-3) b.className='warn';
+    w.appendChild(b);
+  }
+})();
+</script>
+</body>
+</html>
