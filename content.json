@@ -2,7 +2,7 @@
   "meta": {
     "title": "Yardım Merkezi",
     "product": "ulakBELL",
-    "updated": "2026-11-25",
+    "updated": "2026-11-30",
     "note": "Ekran görüntülerindeki ve örneklerdeki kişi, kurum, telefon ve sayılar örnek amaçlıdır. Kurumunuzun ayarlarına ve yetkinize göre bazı menü, sütun ve butonlar farklı görünebilir."
   },
   "home": {
@@ -2717,6 +2717,266 @@
       "video": "video/ayarlar-crm-ayarlari.mp4",
       "videoVtt": "video/ayarlar-crm-ayarlari.vtt",
       "videoNote": "Sesli anlatım: ekranın kısa tanıtımı (yaklaşık 44 saniye)."
+    },
+    {
+      "id": "tw-egitim-genel-bakis",
+      "group": "teleweb",
+      "updated": "2026-11-30",
+      "title": "Teleweb eğitimi: genel bakış",
+      "intro": "Yeni teleweb'i baştan sona kısaca tanıtır. Önce bunu izleyin; ayrıntılar aşağıdaki bölümlerde.",
+      "video": "video/teleweb-egitim-00-genel-bakis.mp4",
+      "videoVtt": "video/teleweb-egitim-00-genel-bakis.vtt",
+      "videoNote": "Sesli anlatım: yeni teleweb (yaklaşık 78 saniye).",
+      "steps": [
+        {
+          "title": "Teleweb kartı",
+          "text": "Üst satırda durumunuz, kuyrukta bekleyen kişi sayısı, ⋯ menüsü ve küçültme düğmesi."
+        },
+        {
+          "title": "Arama ve çağrı",
+          "text": "Numarayı yazıp Ara'ya basın; gelen çağrıyı Cevapla ile açın."
+        },
+        {
+          "title": "Görüşme ve aktarma",
+          "text": "Sessiz, Beklet, Tuşlar, Aktar, Rehber. Aktarma alanı hazır gelir: numara + Enter."
+        },
+        {
+          "title": "Mola ve menü",
+          "text": "Molada süreniz kartta görünür, Dön ile müsait olursunuz. ⋯ menüsünde Günüm, yardım, sesler, görünüm ve ayarlar."
+        }
+      ]
+    },
+    {
+      "id": "tw-egitim-durum-ve-molalar",
+      "group": "teleweb",
+      "updated": "2026-11-30",
+      "title": "Teleweb eğitimi 1: Durum ve molalar",
+      "intro": "Durumunuzu değiştirme, molaya çıkıp dönme, yönetici onayı ve yeni mola türü ekleme.",
+      "video": "video/teleweb-egitim-01-durum-ve-molalar.mp4",
+      "videoVtt": "video/teleweb-egitim-01-durum-ve-molalar.vtt",
+      "videoNote": "Sesli anlatım: yeni teleweb (yaklaşık 64 saniye).",
+      "steps": [
+        {
+          "title": "Durumu değiştirin",
+          "text": "Sol üstteki renkli etikete dokunun, listeden Müsait ya da bir mola türü seçin."
+        },
+        {
+          "title": "Mola anını izleyin",
+          "text": "Kartta geçen süre, sınır varsa kalan süre, yoksa bugünkü toplam molanız görünür."
+        },
+        {
+          "title": "Dön'e dokunun",
+          "text": "Moladan dönüp yeniden müsait olursunuz."
+        },
+        {
+          "title": "Onay gerekirse",
+          "text": "Süre dolduysa açıklama yazıp İstekte Bulun'a basın."
+        },
+        {
+          "title": "Yeni mola türü (yetkiyle)",
+          "text": "Listenin altındaki Yeni mola türü ile ad ve renk seçin; isterseniz onay gereksin."
+        }
+      ]
+    },
+    {
+      "id": "tw-egitim-arama-yapma",
+      "group": "teleweb",
+      "updated": "2026-11-30",
+      "title": "Teleweb eğitimi 2: Arama yapma",
+      "intro": "Numara yazma, yapıştırma, düzeltme, arama başlatma ve rehberden arama.",
+      "video": "video/teleweb-egitim-02-arama-yapma.mp4",
+      "videoVtt": "video/teleweb-egitim-02-arama-yapma.vtt",
+      "videoNote": "Sesli anlatım: yeni teleweb (yaklaşık 37 saniye).",
+      "steps": [
+        {
+          "title": "Numarayı girin",
+          "text": "Klavyeden yazın, tuş takımına dokunun ya da yapıştırma düğmesini kullanın."
+        },
+        {
+          "title": "Düzeltin",
+          "text": "Silme düğmesi son rakamı siler; çift tıklarsanız tümü silinir."
+        },
+        {
+          "title": "Arayın",
+          "text": "Ara'ya ya da Enter'a basın; vazgeçerseniz Aramayı bitir."
+        },
+        {
+          "title": "Rehber",
+          "text": "Rehber düğmesiyle kişiyi bulup oradan arayın."
+        }
+      ]
+    },
+    {
+      "id": "tw-egitim-gelen-cagri-ve-gorusme",
+      "group": "teleweb",
+      "updated": "2026-11-30",
+      "title": "Teleweb eğitimi 3: Gelen çağrı ve görüşme",
+      "intro": "Çağrıyı cevaplama, görüşme düğmeleri, ses sorunu bildirme ve görüşmeyi bitirme.",
+      "video": "video/teleweb-egitim-03-gelen-cagri-ve-gorusme.mp4",
+      "videoVtt": "video/teleweb-egitim-03-gelen-cagri-ve-gorusme.vtt",
+      "videoNote": "Sesli anlatım: yeni teleweb (yaklaşık 51 saniye).",
+      "steps": [
+        {
+          "title": "Cevaplayın",
+          "text": "Arayanın adı, numarası ve kuyruğu görünür. Cevapla, F2 ya da Enter."
+        },
+        {
+          "title": "Sessiz ve Beklet",
+          "text": "Sessiz mikrofonu kapatır; Beklet karşı tarafı bekletir, Devam ile dönersiniz."
+        },
+        {
+          "title": "Tuşlar",
+          "text": "Karşı tarafa tuşlama gönderir (sesli menüde seçim gibi)."
+        },
+        {
+          "title": "Ses sorunu ve kara liste",
+          "text": "Üstteki uyarı simgesiyle ses sorununu bildirin; yetkiniz varsa numarayı kara listeye ekleyin."
+        },
+        {
+          "title": "Bitirin",
+          "text": "Görüşmeyi bitir; çağrı sonucu penceresi açılırsa sonucu seçip kaydedin."
+        }
+      ]
+    },
+    {
+      "id": "tw-egitim-aktarma",
+      "group": "teleweb",
+      "updated": "2026-11-30",
+      "title": "Teleweb eğitimi 4: Aktarma",
+      "intro": "Doğrudan aktarma, danışarak aktarma, konferans ve ankete aktarma.",
+      "video": "video/teleweb-egitim-04-aktarma.mp4",
+      "videoVtt": "video/teleweb-egitim-04-aktarma.vtt",
+      "videoNote": "Sesli anlatım: yeni teleweb (yaklaşık 43 saniye).",
+      "steps": [
+        {
+          "title": "Doğrudan",
+          "text": "Görüşmede aktarma alanı hazırdır: numarayı yazıp Enter'a basın."
+        },
+        {
+          "title": "Danışarak",
+          "text": "Danışarak'a dokunun; arayan beklerken aktaracağınız kişiyle konuşun."
+        },
+        {
+          "title": "Tamamla, Vazgeç, Konferans",
+          "text": "Tamamla ile aktarın, Vazgeç ile arayana dönün, Konferans ile üç kişi konuşun."
+        },
+        {
+          "title": "Anket",
+          "text": "Arayan ankete katılmayı kabul ettiyse görüşmeyi Anket ile bitirin."
+        }
+      ]
+    },
+    {
+      "id": "tw-egitim-kucuk-gorunum-ve-pencereler",
+      "group": "teleweb",
+      "updated": "2026-11-30",
+      "title": "Teleweb eğitimi 5: Küçük görünüm ve pencereler",
+      "intro": "Teleweb'i küçültme, küçükken arama ve cevaplama, taşıma, boyutlandırma ve ayrı pencere.",
+      "video": "video/teleweb-egitim-05-kucuk-gorunum-ve-pencereler.mp4",
+      "videoVtt": "video/teleweb-egitim-05-kucuk-gorunum-ve-pencereler.vtt",
+      "videoNote": "Sesli anlatım: yeni teleweb (yaklaşık 59 saniye).",
+      "steps": [
+        {
+          "title": "Küçültün",
+          "text": "Sağ üstteki ok teleweb'i küçük bir hapa çevirir; dokununca açılır."
+        },
+        {
+          "title": "Küçükken arayın ve cevaplayın",
+          "text": "Telefon simgesiyle numara çevirin; çağrıda Cevapla, sessiz ve bitir küçük satırda."
+        },
+        {
+          "title": "Taşıyın ve boyutlandırın",
+          "text": "Üstteki tutamaktan sürükleyin; sağ alt köşeden ya da menüdeki Boyut ile büyütün."
+        },
+        {
+          "title": "Ayrı pencere ve üst çubuk",
+          "text": "Ayrı pencerede aç her zaman üstte durur; Üst çubuğa yerleştir sayfanın üstünde şerit yapar."
+        }
+      ]
+    },
+    {
+      "id": "tw-egitim-gorunum-ve-sesler",
+      "group": "teleweb",
+      "updated": "2026-11-30",
+      "title": "Teleweb eğitimi 6: Görünüm ve sesler",
+      "intro": "Koyu görünüm, renk ve arka plan, gürültü azaltma, zil ve kapanış sesi, karşılama kaydı, mikrofon.",
+      "video": "video/teleweb-egitim-06-gorunum-ve-sesler.mp4",
+      "videoVtt": "video/teleweb-egitim-06-gorunum-ve-sesler.vtt",
+      "videoNote": "Sesli anlatım: yeni teleweb (yaklaşık 59 saniye).",
+      "steps": [
+        {
+          "title": "Görünüm",
+          "text": "⋯ menüsünden Koyu görünüm; Görünüm'de 8 renk, hazır arka planlar ya da kendi fotoğrafınız."
+        },
+        {
+          "title": "Gürültü azaltma",
+          "text": "Ortam ve klavye seslerini karşı tarafa daha az iletir."
+        },
+        {
+          "title": "Zil ve kapanış sesi",
+          "text": "Sesler ve karşılama'da seçin; dokunduğunuz ses çalar ve hemen kaydedilir."
+        },
+        {
+          "title": "Karşılama kaydı (yetkiyle)",
+          "text": "Kırmızı düğmeyle örnek metni okuyun; çağrıyı açınca arayan bu kaydı duyar."
+        },
+        {
+          "title": "Mikrofon ve kulaklık",
+          "text": "Karşı taraf sizi duymuyorsa önce burayı kontrol edin."
+        }
+      ]
+    },
+    {
+      "id": "tw-egitim-ayarlar-ve-kisayollar",
+      "group": "teleweb",
+      "updated": "2026-11-30",
+      "title": "Teleweb eğitimi 7: Ayarlar ve kısayollar",
+      "intro": "Klavye kısayollarını kendinize göre ayarlama.",
+      "video": "video/teleweb-egitim-07-ayarlar-ve-kisayollar.mp4",
+      "videoVtt": "video/teleweb-egitim-07-ayarlar-ve-kisayollar.vtt",
+      "videoNote": "Sesli anlatım: yeni teleweb (yaklaşık 52 saniye).",
+      "steps": [
+        {
+          "title": "Açın",
+          "text": "⋯ menüsü › Ayarlar ve kısayollar. Üç grup: aramadan önce, telefon çalarken, görüşmede."
+        },
+        {
+          "title": "Varsayılanlar",
+          "text": "Enter arar; çalarken F2 cevaplar; görüşmede Enter doğrudan aktarır, F9 mikrofon, F10 kapatır."
+        },
+        {
+          "title": "Değiştirin",
+          "text": "Tuşa tıklayıp yenisine basın; + ile ikinci tuş ekleyin, silmek için tıklayıp ⌫."
+        },
+        {
+          "title": "Yalnız sizin için",
+          "text": "Hemen kaydedilir; Birim ayarına dön ile varsayılana dönersiniz."
+        }
+      ]
+    },
+    {
+      "id": "tw-egitim-yeni-yardimcilar",
+      "group": "teleweb",
+      "updated": "2026-11-30",
+      "title": "Teleweb eğitimi 8: Yeni yardımcılar",
+      "intro": "Günüm, yöneticiden yardım iste ve kulaklık düğmeleri.",
+      "video": "video/teleweb-egitim-08-yeni-yardimcilar.mp4",
+      "videoVtt": "video/teleweb-egitim-08-yeni-yardimcilar.vtt",
+      "videoNote": "Sesli anlatım: yeni teleweb (yaklaşık 70 saniye).",
+      "steps": [
+        {
+          "title": "Günüm",
+          "text": "⋯ › Günüm: bugünkü görüşme, ortalama süre, konuşma, mola ve son aramalar; satıra dokununca geri arar."
+        },
+        {
+          "title": "Yöneticiden yardım iste",
+          "text": "⋯ menüsünden; kuyruğunuzun yöneticilerine gider, yönetici fısıldayarak bağlanabilir."
+        },
+        {
+          "title": "Kulaklık düğmeleri",
+          "text": "⋯ › Kulaklık düğmeleri ile bir kez bağlayın (Chrome/Edge); düğmeyle cevaplayın, kapatın, sessize alın."
+        }
+      ]
     },
     {
       "id": "tw-acma",
@@ -7386,6 +7646,12 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-11-30",
+      "title": "Yeni teleweb eğitimi (9 bölüm)",
+      "text": "Yeni teleweb genel bakış ve sekiz ayrıntılı bölümle sesli videolarla anlatıldı: durum ve molalar, arama, gelen çağrı ve görüşme, aktarma, küçük görünüm ve pencereler, görünüm ve sesler, ayarlar ve kısayollar, yeni yardımcılar.",
+      "section": "tw-egitim-genel-bakis"
+    },
     {
       "date": "2026-11-24",
       "title": "CİMER API entegrasyonu",
