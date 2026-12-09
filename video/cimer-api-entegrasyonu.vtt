@@ -9,14 +9,17 @@ Kurum adınızı ve çıkış IP adresinizi cimeryazilim adresine e-postayla gö
 00:00:18.500 --> 00:00:31.641
 İzin gelince kurum yetkilisi CİMER'de İşlemler, Entegrasyon İşlemleri ekranını açar ve kurumu seçer. Önce Güvenli Link Oluştur'a basar. Ardından Kurum Anahtarı Oluştur'a basıp anahtarı kopyalar.
 
-00:00:32.700 --> 00:00:44.305
+00:00:32.700 --> 00:00:41.916
+DETSİS numaranızı bilmiyorsanız detsis.gov.tr adresinde arama alanına kurumunuzun adını yazın. Numara, kurum adının yanında görünür.
+
+00:00:43.100 --> 00:00:54.705
 Şimdi ulakBELL tarafı. Ayarlar, Entegrasyon Ayarları'nda Devlet Uygulamaları'ndan Cimer kartını açıp Hesap Ekle'ye basın. Başlığı yazın, başvuru kaynağı olarak CİMER'i seçin.
 
-00:00:45.500 --> 00:00:58.044
+00:00:55.900 --> 00:01:08.444
 Sonra kurumun DETSİS numarasını, CİMER'den kopyaladığınız kurum anahtarını, cevapçı ve onaycı kişilerin TC kimlik numaralarını girin. Güvenli link burada gerekmez. Entegrasyonu kontrol edip kaydedin.
 
-00:00:59.100 --> 00:01:11.217
+00:01:09.500 --> 00:01:21.617
 Başvuruların kime düşeceğini Akış Otomasyonları ekranında kurun. Tetikleyici Başvuru oluşturuldu, koşul Başvuru kaynağı CİMER, eylem Aktar. Hedef olarak birimi ya da kişiyi seçip kaydedin.
 
-00:01:13.700 --> 00:01:19.673
+00:01:24.100 --> 00:01:30.073
 Hepsi bu. Başvurular beş dakikada bir otomatik gelir, verdiğiniz cevap CİMER'e geri gönderilir.

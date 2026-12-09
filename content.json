@@ -7046,7 +7046,7 @@
     {
       "id": "cimer-api",
       "group": "entegrasyon",
-      "updated": "2026-11-25",
+      "updated": "2026-12-09",
       "title": "CİMER API entegrasyonu",
       "intro": "CİMER başvuruları ulakBELL'e kendiliğinden gelir, verdiğiniz cevap CİMER'e geri gider. Kurulum iki kısımdır: önce CİMER tarafı, sonra ulakBELL tarafı.",
       "steps": [
@@ -7064,7 +7064,7 @@
         },
         {
           "title": "ulakBELL: Cimer Servis Bilgileri",
-          "text": "Kurum DETSİS Numarası, CİMER'den kopyaladığınız Kurum anahtarı, Kurum Cevapçı ve Kurum Onaycı TC Kimlik No'yu girin. Devam Et, Entegrasyonu Kontrol Et, Kaydet."
+          "text": "Kurum DETSİS Numarası, CİMER'den kopyaladığınız Kurum anahtarı, Kurum Cevapçı ve Kurum Onaycı TC Kimlik No'yu girin. DETSİS numarasını bilmiyorsanız detsis.gov.tr'de arama alanına kurumunuzun adını yazın; numara kurum adının yanında görünür. Devam Et, Entegrasyonu Kontrol Et, Kaydet."
         },
         {
           "title": "ulakBELL: Görevin kime düşeceği",
@@ -7073,7 +7073,7 @@
       ],
       "video": "video/cimer-api-entegrasyonu.mp4",
       "videoVtt": "video/cimer-api-entegrasyonu.vtt",
-      "videoNote": "Sesli anlatım: CİMER tarafı ve ulakBELL tarafı (yaklaşık 81 saniye)."
+      "videoNote": "Sesli anlatım: CİMER tarafı, DETSİS numarası ve ulakBELL tarafı (yaklaşık 91 saniye)."
     },
     {
       "id": "duyuru-genel",
