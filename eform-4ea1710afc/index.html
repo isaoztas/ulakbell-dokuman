@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Form Kullanım Kılavuzu</title>
+<style>
+:root{
+  --bg:#ffffff; --side:#f7f8fa; --ink:#1d2330; --muted:#5f6878; --line:#e4e7ec;
+  --accent:#1f5fbf; --accent-soft:#eaf1fc; --chip:#eef2f7;
+  --warn:#9a6200; --warn-bg:#fff7e6; --info:#1f5fbf; --info-bg:#eef4fd;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171c; --side:#1a1e24; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2a3039;
+    --accent:#6aa5f5; --accent-soft:#1b2a40; --chip:#232a34;
+    --warn:#f0c065; --warn-bg:#2b2412; --info:#6aa5f5; --info-bg:#172334;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171c; --side:#1a1e24; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2a3039;
+  --accent:#6aa5f5; --accent-soft:#1b2a40; --chip:#232a34;
+  --warn:#f0c065; --warn-bg:#2b2412; --info:#6aa5f5; --info-bg:#172334;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+#nav{visibility:hidden}body.nav-open #nav{visibility:visible}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 20px;max-width:900px;margin:0 auto}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.3px;color:var(--ink);text-decoration:none}
+.brand small{font-weight:500;font-size:13px;color:var(--muted);margin-left:6px}
+.spacer{flex:1}
+.ghost{border:0;background:transparent;color:var(--muted);font:inherit;font-size:15px;padding:8px 12px;border-radius:10px;cursor:pointer}
+.ghost:hover{background:var(--side);color:var(--ink)}
+#q{width:100%;padding:16px 20px 16px 52px;border:1px solid var(--line);border-radius:16px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%2394a3b8' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 18px center;color:var(--ink);font:inherit;font-size:18px;box-shadow:0 6px 24px rgba(15,23,42,.06);outline:none}
+#q:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+body:not(.home) #qwrap{display:none}
+/* çekmece menü */
+#nav{position:fixed;top:0;right:0;bottom:0;width:340px;max-width:92vw;background:var(--bg);border-left:1px solid var(--line);padding:18px 14px;overflow:auto;z-index:30;transform:translateX(100%);transition:transform .2s ease,visibility .2s;box-shadow:-20px 0 40px rgba(0,0,0,.08)}
+body.nav-open #nav{transform:none}
+#veil{position:fixed;inset:0;background:rgba(15,23,42,.25);z-index:25;display:none}
+body.nav-open #veil{display:block}
+.nav-head{display:flex;justify-content:space-between;align-items:center;margin:0 6px 10px;font-weight:700}
+.grp{margin-bottom:8px}
+.grp>button{width:100%;text-align:left;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:10px 10px 4px;cursor:default}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp a{display:block;padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}
+.grp a:hover{background:var(--side)}
+.grp a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.roles{display:flex;gap:4px;background:var(--side);border-radius:999px;padding:3px;margin:16px 6px 0}
+.roles button{flex:1;border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.roles button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1);font-weight:600}
+main{padding:10px 20px 80px;max-width:760px;margin:0 auto}
+/* ana sayfa */
+#home{display:none;padding-top:6vh}
+body.home #home{display:block}
+body.home article{display:none!important}
+body.home #pager{display:none}
+.hello{font-size:15px;color:var(--muted);margin:0 0 6px}
+.big{font-size:38px;line-height:1.15;letter-spacing:-.03em;margin:0 0 22px;font-weight:800}
+.calm{display:flex;gap:12px;align-items:flex-start;background:var(--side);border-radius:14px;padding:14px 16px;margin:22px 0 30px;color:var(--muted);font-size:15px}
+.calm b{color:var(--ink)}
+.calm i{font-style:normal;font-size:22px;line-height:1}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.task{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);background:var(--bg);transition:transform .12s,border-color .12s,box-shadow .12s}
+.task:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,23,42,.07)}
+.task .ic{font-size:26px}
+.task b{font-size:17px}
+.task small{color:var(--muted);font-size:14px;line-height:1.45}
+.sec{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:36px 0 12px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.vid{text-decoration:none;color:var(--ink)}
+.vid .th{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:var(--side)}
+.vid .th img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .th::after{content:"▶";position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);color:#1f5fbf;display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.vid b{display:block;font-size:15px;margin-top:8px}
+.vid small{color:var(--muted);font-size:13px}
+#results a{display:block;padding:14px 16px;border-radius:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line);margin-bottom:8px}
+#results a:hover{border-color:var(--accent)}
+#results small{display:block;color:var(--muted);font-size:13px}
+body.searching .homebody{display:none}
+/* makale */
+article{display:none;scroll-margin-top:80px}
+article.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.back{display:inline-block;margin:8px 0 18px;color:var(--muted);text-decoration:none;font-size:15px}
+.back:hover{color:var(--accent)}
+.crumb{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+h1{font-size:32px;line-height:1.2;margin:4px 0 10px;letter-spacing:-.03em}
+.intro{color:var(--muted);font-size:18px;margin:0 0 28px}
+h2{font-size:20px;margin:40px 0 14px}
+.btn{display:inline-block;background:var(--chip);border-radius:6px;padding:0 7px;font-size:.88em;font-weight:600;white-space:nowrap}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 20px 48px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+ol.steps>li>b{display:block;font-weight:600}
+ol.steps>li>span,ol.steps>li>div{color:var(--muted);display:block}
+ol.steps ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+ol.steps ul li{margin:5px 0}
+ul.plain{padding-left:20px}
+ul.plain li{margin:8px 0}
+.box{border-radius:14px;padding:14px 18px;margin:22px 0}
+.box .t{font-size:14px;font-weight:700;margin-bottom:2px}
+.box.warn{background:var(--warn-bg)}
+.box.warn .t{color:var(--warn)}
+.box.warn .t::before{content:"💡 "}
+.box.info{background:var(--info-bg)}
+.box.info .t{color:var(--info)}
+.box.info .t::before{content:"✨ "}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px}
+.pager a{flex:1;border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--side)}
+.pager a small{display:block;color:var(--muted);font-size:12px}
+.pager a.next{text-align:right}
+.pager a:hover{background:var(--accent-soft)}
+.empty{color:var(--muted)}
+details.shots{margin:18px 0}
+details.shots>summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+details.shots>summary::-webkit-details-marker{display:none}
+details.shots>summary::before{content:"🖼  "}
+details.shots[open]>summary{margin-bottom:6px}
+figure{margin:14px 0 22px;border-radius:14px;overflow:hidden;background:var(--side);box-shadow:0 0 0 1px var(--line)}
+figure img,figure video{display:block;width:100%;height:auto}
+figure img{cursor:zoom-in}
+figcaption{font-size:13px;color:var(--muted);padding:8px 14px}
+figure.video{box-shadow:0 10px 30px rgba(15,23,42,.10)}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:8px}
+footer{color:var(--muted);font-size:13px;margin-top:40px;text-align:center}
+@media (max-width:640px){
+  .big{font-size:29px}
+  h1{font-size:26px}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#ana">E-Form<small>Kullanım Kılavuzu</small></a>
+    <div class="spacer"></div>
+    <button class="ghost" id="menuBtn" aria-label="Tüm konular">☰ Tüm konular</button>
+  </div>
+</header>
+<div id="veil"></div>
+<aside id="nav" aria-label="Kılavuz menüsü"></aside>
+<main id="main">
+
+<section id="home">
+  <p class="hello">Merhaba 👋</p>
+  <h1 class="big">Ne yapmak istiyorsunuz?</h1>
+  <div id="qwrap"><input id="q" type="search" placeholder="Yazın: form oluşturmak, paylaşmak, aktarmak…" autocomplete="off"></div>
+  <div id="results"></div>
+  <p id="empty" class="empty" hidden>Bununla ilgili bir şey bulamadık. Başka bir kelime deneyin ya da aşağıdan seçin.</p>
+  <div class="homebody">
+    <div class="calm"><i>🙂</i><div><b>İçiniz rahat olsun.</b> Ekranlara bakmak, menüleri açıp kapatmak hiçbir şeyi değiştirmez. Değişiklik ancak <span class="btn">Kaydet</span>, <span class="btn">Aktar</span> ya da <span class="btn">Sonuçlandır</span> gibi bir düğmeye basıp onayladığınızda yapılır.</div></div>
+    <div class="tasks">
+      <a class="task" href="#form-olusturma"><span class="ic">📝</span><b>Form oluşturmak</b><small>Boş formdan, şablondan ya da yapay zekâyla</small></a>
+      <a class="task" href="#formu-paylasma"><span class="ic">🔗</span><b>Formu paylaşmak</b><small>Bağlantı, kare kod, web sitesi</small></a>
+      <a class="task" href="#sonuclar"><span class="ic">📊</span><b>Yanıtlara bakmak</b><small>Kaç kişi açtı, kaç kişi doldurdu</small></a>
+      <a class="task" href="#basvuru-islemleri"><span class="ic">✅</span><b>Başvuruyu sonuçlandırmak</b><small>İşleme al, aktar, sonuçlandır</small></a>
+      <a class="task" href="#gorevlerim"><span class="ic">📥</span><b>Gelen başvuruları bulmak</b><small>Form Sonuçları ekranı</small></a>
+      <a class="task" href="#sisteme-giris"><span class="ic">🔑</span><b>Sisteme girmek</b><small>Giriş ve menüler</small></a>
+    </div>
+    <div class="sec">Kısa videolar</div>
+    <div class="vids">
+      <a class="vid" href="#form-olusturma"><div class="th"><img src="video/form-olusturma.jpg" alt=""></div><b>Yeni form oluşturma</b><small>38 saniye</small></a>
+      <a class="vid" href="#formu-paylasma"><div class="th"><img src="video/paylasma-sonuclar.jpg" alt=""></div><b>Formu paylaşma ve sonuçlar</b><small>39 saniye</small></a>
+      <a class="vid" href="#basvuru-islemleri"><div class="th"><img src="video/basvuru-sonuclandirma.jpg" alt=""></div><b>Başvuruyu sonuçlandırma</b><small>47 saniye</small></a>
+    </div>
+    <div class="sec">Önce bunu okuyun</div>
+    <div class="tasks">
+      <a class="task" href="#e-form-nedir"><span class="ic">💡</span><b>E-Form nedir?</b><small>Bir dakikada genel bakış</small></a>
+      <a class="task" href="#anasayfa"><span class="ic">🏠</span><b>Ana Sayfa ve Pano</b><small>Kutucuklar ne anlatıyor?</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAŞLANGIÇ ============ -->
+<article id="e-form-nedir" data-grup="Başlangıç" data-baslik="E-Form Nedir?" data-rol="birim yonetici">
+  <h1>E-Form Nedir?</h1>
+  <p class="intro">E-Form, belediyemizin çevrim içi form ve başvuru sistemidir. Birimler ihtiyaç duydukları formu kendileri hazırlar, vatandaş bilgisayardan ya da telefondan doldurur, doldurulan her form sisteme bir başvuru olarak düşer.</p>
+  <h2>Ne işe yarar?</h2>
+  <ul class="plain">
+    <li><b>Kâğıt ve e-postayla toplanan bilgileri tek yerde toplar.</b> Kayıt, başvuru, anket, envanter ya da etkinlik katılım formu gibi her türlü formu birkaç dakikada hazırlayabilirsiniz.</li>
+    <li><b>Yazılım ekibine iş düşmez.</b> Formu siz hazırlar, siz yayınlar, gerektiğinde siz değiştirirsiniz.</li>
+    <li><b>Hiçbir başvuru kaybolmaz.</b> Her gönderim bir başvuru kaydı olur; kimin ne zaman ne yaptığı kayıt altındadır.</li>
+    <li><b>Sonuçlar hazır gelir.</b> Yanıtları liste hâlinde görür, Excel'e alır, kaç kişinin formu açıp kaçının doldurduğunu izlersiniz.</li>
+  </ul>
+  <h2>Bu rolle neler yapabilirsiniz?</h2>
+  <table>
+    <tr><th>İş</th><th>Nerede?</th></tr>
+    <tr><td>Form hazırlamak ve düzenlemek</td><td><span class="btn">Formlarım</span></td></tr>
+    <tr><td>Formu bağlantı, kare kod ya da web sitesi üzerinden paylaşmak</td><td>Formun <span class="btn">Paylaş</span> sekmesi</td></tr>
+    <tr><td>Gelen yanıtları ve istatistikleri görmek</td><td>Formun <span class="btn">Sonuçlar</span> sekmesi</td></tr>
+    <tr><td>Biriminize düşen başvuruları sonuçlandırmak</td><td><span class="btn">Form Sonuçları</span></td></tr>
+  </table>
+</article>
+
+<article id="sisteme-giris" data-grup="Başlangıç" data-baslik="Sisteme Giriş ve Menüler" data-rol="birim yonetici">
+  <h1>Sisteme Giriş ve Menüler</h1>
+  <p class="intro">E-Form'a tarayıcıdan girilir; herhangi bir program kurmanız gerekmez.</p>
+  <ol class="steps">
+    <li><b>Tarayıcınızda <span class="btn">eform.kocaeli.bel.tr</span> adresini açın.</b><span>Chrome, Edge, Firefox ya da Safari'nin güncel sürümlerinden birini kullanabilirsiniz.</span></li>
+    <li><b>Kullanıcı adınızı veya e-posta adresinizi ve parolanızı girin.</b><span>Bilgisayarınızda oturumun açık kalmasını istiyorsanız <span class="btn">Beni Hatırla</span> kutusunu işaretleyin.</span></li>
+    <li><b>Resimdeki karakterleri <span class="btn">Resimdekileri yazın</span> alanına yazın ve <span class="btn">Giriş Yap</span>'a tıklayın.</b><span>Resim okunmuyorsa yanındaki yenile simgesiyle yeni bir resim isteyin.</span></li>
+    <li><b>Kurum hesabınızla girmek için <span class="btn">CAS ile giriş yap</span> butonunu da kullanabilirsiniz.</b><span>Parolanızı unuttuysanız <span class="btn">Şifremi Unuttum</span> bağlantısına tıklayın.</span></li>
+    <li><b>Giriş yaptığınızda sizi Ana Sayfa karşılar.</b><span>Sol menüden diğer ekranlara geçebilirsiniz.</span></li>
+  </ol>
+  <h2>Kullanacağınız menüler</h2>
+  <table>
+    <tr><th>Menü</th><th>Ne için?</th></tr>
+    <tr><td><span class="btn">Ana Sayfa</span></td><td>Başvurularınızın genel durumunu tek bakışta görmek için.</td></tr>
+    <tr><td><span class="btn">Pano</span></td><td>Başvuruları rapor ve harita olarak incelemek için.</td></tr>
+    <tr><td><span class="btn">Formlarım</span></td><td>Formlarınızı oluşturmak, düzenlemek, paylaşmak ve sonuçlarını izlemek için.</td></tr>
+    <tr><td><span class="btn">Form Sonuçları</span></td><td>Biriminize ve size gelen başvuruları işlemek için.</td></tr>
+  </table>
+  <details class="shots"><summary>Ekran görüntülerini göster (1)</summary>
+  <figure><img src="gorseller/menu.jpg" alt="Sol üstteki ☰ simgesiyle açılan menü. Menüde gördüğünüz öğeler yetkinize göre değişir." loading="lazy"><figcaption>Sol üstteki ☰ simgesiyle açılan menü. Menüde gördüğünüz öğeler yetkinize göre değişir.</figcaption></figure>
+  </details>
+</article>
+
+<article id="anasayfa" data-grup="Başlangıç" data-baslik="Ana Sayfa ve Pano" data-rol="birim yonetici">
+  <h1>Ana Sayfa ve Pano</h1>
+  <p class="intro">Ana Sayfa, sisteme her girişte ilk açılan ekrandır ve başvurularınızın durumunu kutucuklar hâlinde özetler. Daha ayrıntılı inceleme için Pano ekranını kullanırsınız.</p>
+  <h2>Ana Sayfadaki kutucuklar</h2>
+  <table>
+    <tr><th>Grup</th><th>Kutucuklar</th></tr>
+    <tr><td><b>Başvuru Durumu</b></td><td>Açık Başvurular, Sonuçlanan Başvurular, Ertelenen Başvurular</td></tr>
+    <tr><td><b>Acil İşlem Gerektiren</b></td><td>Geciken, Kritik, Son Gün Başvuruları, 48 Saat Kalan Başvurular</td></tr>
+    <tr><td><b>İşlem Takibi</b></td><td>Onay Bekleyen, İlgisiz, Geri Açılan, Onaylanmadan İade Edildi</td></tr>
+  </table>
+  <details class="shots"><summary>Ekran görüntülerini göster (1)</summary>
+  <figure><img src="gorseller/anasayfa.jpg" alt="Ana Sayfa — üstte size özel özet, altta başvuru kutucukları." loading="lazy"><figcaption>Ana Sayfa — üstte size özel özet, altta başvuru kutucukları.</figcaption></figure>
+  </details>
+  <ol class="steps">
+    <li><b>Bir kutucuğa tıklayın.</b><span>O gruptaki başvuruların listesi bir pencerede açılır; listeden başvuruya geçebilirsiniz.</span></li>
+    <li><b>Güne "Acil İşlem Gerektiren" kutucuklarından başlayın.</b><span>Geciken ve son günü gelen başvurular burada toplanır.</span></li>
+  </ol>
+  <h2>Pano</h2>
+  <ol class="steps">
+    <li><b>Sol menüden <span class="btn">Pano</span>'ya girin.</b></li>
+    <li><b><span class="btn">Pano Seçiniz</span> listesinden görmek istediğiniz panoyu seçin.</b>
+      <ul>
+        <li><span class="btn">Görevler</span> — Başvuruların filtrelenebilir raporu.</li>
+        <li><span class="btn">Harita</span> — Konum bilgisi olan başvuruların harita üzerindeki dağılımı.</li>
+      </ul>
+    </li>
+    <li><b>Üstteki tarih seçiminden dönemi değiştirin.</b><span>Varsayılan olarak son 7 gün gösterilir.</span></li>
+  </ol>
+  <details class="shots"><summary>Ekran görüntülerini göster (1)</summary>
+  <figure><img src="gorseller/pano.jpg" alt="Pano — Görevler raporu: toplam başvuru, durum, kaynak ve birim dağılımı." loading="lazy"><figcaption>Pano — Görevler raporu: toplam başvuru, durum, kaynak ve birim dağılımı.</figcaption></figure>
+  </details>
+</article>
+
+<!-- ============ FORM OLUŞTURMA ============ -->
+<article id="form-olusturma" data-grup="Form Oluşturma" data-baslik="Yeni Form Oluşturma" data-rol="birim yonetici">
+  <h1>Yeni Form Oluşturma</h1>
+  <p class="intro">Yeni bir form, <span class="btn">Formlarım</span> ekranındaki <span class="btn">Yeni Form Oluştur</span> butonuyla açılan pencereden oluşturulur. Formu üç yoldan biriyle başlatabilirsiniz.</p>
+  <figure class="video"><video controls preload="none" playsinline poster="video/form-olusturma.jpg" src="video/form-olusturma.mp4"></video><figcaption>▶ Kısa video: Yeni form oluşturma (38 sn)</figcaption></figure>
+  <h2>Adım 1 — Başlangıç şeklini seçin</h2>
+  <ol class="steps">
+    <li><b>Sol menüden <span class="btn">Formlarım</span>'a girin.</b></li>
+    <li><b><span class="btn">Yeni Form Oluştur</span> butonuna tıklayın.</b><span>Üç seçenekli bir pencere açılır.</span></li>
+    <li><b>Size uygun başlangıcı seçin:</b>
+      <ul>
+        <li><span class="btn">AI ile Form Oluştur</span> — Formu bir iki cümleyle tarif edersiniz, yapay zekâ alanları sizin için hazırlar. Örnek: <i>"Gençlik merkezi kurs kayıt formu. Ad soyad, T.C. kimlik no, telefon, doğum tarihi ve kurs seçimi olsun."</i> Sonuç hoşunuza gitmezse <span class="btn">Yeniden Oluştur</span>, beğenirseniz <span class="btn">Uygula</span> deyin.</li>
+        <li><span class="btn">Şablonlardan Seç</span> — Hazır form şablonları listelenir. Arama kutusundan şablon bulup <span class="btn">Kullan</span> butonuna tıklayın.</li>
+        <li><span class="btn">Boş Form Oluştur</span> — Hiç alan olmadan boş bir formla başlarsınız.</li>
+      </ul>
+    </li>
+  </ol>
+  <details class="shots"><summary>Ekran görüntülerini göster (1)</summary>
+  <figure><img src="gorseller/yeni-form.jpg" alt="Form Oluştur penceresi — üç başlangıç seçeneği." loading="lazy"><figcaption>Form Oluştur penceresi — üç başlangıç seçeneği.</figcaption></figure>
+  </details>
+  <h2>Adım 2 — Formu hazırlayın</h2>
+  <ol class="steps">
+    <li><b>Form oluşturucu açılır.</b><span>Solda eklenebilecek alanlar, ortada formunuz, üstte sekmeler ve butonlar bulunur.</span></li>
+    <li><b>Formunuza alan ekleyin.</b><span>Ayrıntı için <a href="#alan-ekleme">Alan Ekleme</a> bölümüne bakın.</span></li>
+    <li><b>Alanların ayarlarını yapın.</b><span>Zorunlu alanları, açıklamaları ve koşulları belirleyin. Ayrıntı için <a href="#alan-ayarlari">Alan Ayarları ve Koşullar</a> bölümüne bakın.</span></li>
+    <li><b><span class="btn">Önizleme</span> ile formu vatandaşın göreceği hâliyle kontrol edin.</b></li>
+    <li><b><span class="btn">Kaydet</span> butonuna tıklayın.</b><span>Formunuz Formlarım'daki listenize eklenir.</span></li>
+  </ol>
+  <details class="shots"><summary>Ekran görüntülerini göster (1)</summary>
+  <figure><img src="gorseller/form-olusturucu.jpg" alt="Form oluşturucu — solda alanlar, ortada form, üstte Oluştur · Ayarlar · Paylaş · Sonuçlar · Akış sekmeleri ve sağ üstte Kaydet." loading="lazy"><figcaption>Form oluşturucu — solda alanlar, ortada form, üstte Oluştur · Ayarlar · Paylaş · Sonuçlar · Akış sekmeleri ve sağ üstte Kaydet.</figcaption></figure>
+  </details>
+  <div class="box warn"><div class="t">Dikkat</div>Formu kaydetmeden pencereyi kapatırsanız yaptığınız son değişiklikler kaybolabilir. Uzun bir form hazırlıyorsanız arada bir <span class="btn">Kaydet</span>'e basın.</div>
+</article>
+
+<article id="alan-ekleme" data-grup="Form Oluşturma" data-baslik="Alan Ekleme" data-rol="birim yonetici">
+  <h1>Alan Ekleme</h1>
+  <p class="intro">Formdaki her soru bir "alan"dır. Alanlar, form oluşturucunun solundaki listeden eklenir.</p>
+  <ol class="steps">
+    <li><b>Soldaki listeden eklemek istediğiniz alanı bulun.</b><span>Aradığınızı bulamazsanız üstteki <span class="btn">Alanlarda ara</span> kutusuna yazın.</span></li>
+    <li><b>Alana tıklayın ya da sürükleyip formda istediğiniz yere bırakın.</b></li>
+    <li><b>Alanların sırasını değiştirmek için alanı tutup yukarı veya aşağı sürükleyin.</b></li>
+    <li><b>Yanlış eklediğiniz bir alanı formdan kaldırın.</b><span>Kaldırdığınız standart alanlar listenin sonundaki <span class="btn">Gizlenen Alanlar</span> grubunda durur; oradan geri ekleyebilirsiniz.</span></li>
+  </ol>
+  <h2>Hangi alanlar var?</h2>
+  <table>
+    <tr><th>Grup</th><th>Örnek alanlar</th></tr>
+    <tr><td>Form Alanları</td><td>Kısa Yazı, Uzun Yazı, Sayı, Para, Açılır Menü, Tek Seçim, Seçim Kutusu, Sürgü, Ayırıcı</td></tr>
+    <tr><td>Kişi Bilgileri</td><td>Ad Soyad, Kimlik No, Doğum Tarihi, Cinsiyet, Eğitim Durumu, IBAN</td></tr>
+    <tr><td>İletişim</td><td>Cep Telefonu, İş Telefonu, Email</td></tr>
+    <tr><td>Adres</td><td>İl, İlçe, Mahalle, Sokak-Cadde, Kapı No, Konum (Harita)</td></tr>
+    <tr><td>Başvuru İçeriği</td><td>Başvuru Metni, Başvuru Tipi</td></tr>
+    <tr><td>Süreç Yönetimi</td><td>Birim, Konu, Sorumlu, Takipçi</td></tr>
+    <tr><td>Planlama</td><td>Tarih Saat, Tarih Saat Aralığı, Randevu Sistemi</td></tr>
+    <tr><td>Dosya ve Medya</td><td>Dosya, Görsel Yükleme, Ses Kaydedici, Video, PDF Görüntüleyici</td></tr>
+    <tr><td>Öncelik ve Değerlendirme</td><td>Öncelik, Derecelendirme, Değerlendirme Matrisi</td></tr>
+    <tr><td>Yasal</td><td>İmza, Hüküm ve Koşullar</td></tr>
+  </table>
+  <div class="box info"><div class="t">Hangi alanı seçmeliyim?</div>Kısa cevaplar (isim, numara) için <b>Kısa Yazı</b>, açıklama istenen yerler için <b>Uzun Yazı</b> kullanın. Kişi tek seçenek işaretleyecekse <b>Tek Seçim</b>, birden fazla seçenek işaretleyebilecekse <b>Seçim Kutusu</b>, seçenek listesi uzunsa <b>Açılır Menü</b> daha uygundur.</div>
+</article>
+
+<article id="alan-ayarlari" data-grup="Form Oluşturma" data-baslik="Alan Ayarları ve Koşullar" data-rol="birim yonetici">
+  <h1>Alan Ayarları ve Koşullar</h1>
+  <p class="intro">Formdaki bir alana tıkladığınızda o alanın ayarları açılır. Ayarlar <span class="btn">Temel</span>, <span class="btn">Görünüm</span> ve <span class="btn">Koşul</span> olmak üzere üç sekmeye ayrılmıştır.</p>
+  <h2>Temel ayarlar</h2>
+  <ol class="steps">
+    <li><b>Başlığı yazın.</b><span>Vatandaşın göreceği soru metnidir (örnek: "Doğum tarihiniz").</span></li>
+    <li><b>Gerekirse açıklama ekleyin.</b><span>Sorunun altında küçük yazıyla görünür. Neyin istendiği belli değilse burada açıklayın.</span></li>
+    <li><b>Alan doldurulmadan form gönderilmesin istiyorsanız <span class="btn">Zorunlu mu?</span> seçeneğini açın.</b></li>
+    <li><b>Seçenekli alanlarda seçenekleri girin.</b><span>Seçenekleri tek tek yazabilir ya da sistemdeki bir veri setinden getirebilirsiniz.</span></li>
+  </ol>
+  <h2>Görünüm ayarları</h2>
+  <ul class="plain">
+    <li><b>Alan Genişliği:</b> Tam, 1/2, 1/3 veya 1/4 seçerek alanları yan yana dizebilirsiniz. Örneğin Ad ve Soyad'ı 1/2 yaparsanız aynı satırda görünürler.</li>
+    <li><b>Alan boşken yazacak metin:</b> Alanın içinde silik görünen örnek yazıdır (örnek: "05xx xxx xx xx").</li>
+  </ul>
+  <h2>Koşullar: Alan ne zaman görünsün?</h2>
+  <p>Bazı soruların yalnız belirli bir cevaptan sonra görünmesini isteyebilirsiniz. Bunu <span class="btn">Ne zaman gözüksün</span> ayarıyla yaparsınız.</p>
+  <ol class="steps">
+    <li><b>Koşul eklemek istediğiniz alana tıklayın ve <span class="btn">Koşul</span> sekmesini açın.</b></li>
+    <li><b>Ne zaman görüneceğini seçin.</b>
+      <ul>
+        <li><b>Her zaman</b> — Alan her zaman görünür.</li>
+        <li><b>Gizli alan</b> — Vatandaş alanı görmez ama varsayılan değeri başvuruya kaydedilir.</li>
+        <li><b>Başka bir alanın cevabına göre</b> — Örneğin "Engel durumunuz var mı?" sorusuna <i>Evet</i> denince "Engel türü" alanı açılsın.</li>
+        <li><b>Giriş yapan / yapmayan kullanıcılar</b> — Alanı yalnız oturum açmış ya da açmamış kişilere gösterir.</li>
+      </ul>
+    </li>
+  </ol>
+  <div class="box warn"><div class="t">Dikkat</div>Başvurunun hangi birime ve konuya düşeceğini formdaki <b>Birim</b> ve <b>Konu</b> alanları belirler. Vatandaşın bunları seçmesini istemiyorsanız bu alanlara varsayılan değer verip <b>Gizli alan</b> yapın. Aksi hâlde başvurular doğru birime ulaşmayabilir.</div>
+</article>
+
+<article id="sayfalar-gruplar" data-grup="Form Oluşturma" data-baslik="Sayfalar ve Tekrarlanan Gruplar" data-rol="birim yonetici">
+  <h1>Sayfalar ve Tekrarlanan Gruplar</h1>
+  <p class="intro">Uzun formları sayfalara bölmek doldurmayı kolaylaştırır. Aynı bilgilerin birden çok kez girileceği durumlarda ise tekrarlanan gruplar kullanılır.</p>
+  <h2>Formu sayfalara bölme</h2>
+  <ol class="steps">
+    <li><b>Form oluşturucunun altındaki sayfa sekmelerinden yeni sayfa ekleyin.</b></li>
+    <li><b>Sayfaya bir başlık verin.</b><span>Sekmenin menüsünden <span class="btn">Başlığı Düzenle</span>'yi seçin (örnek: "Kişisel Bilgiler", "Adres", "Belgeler").</span></li>
+    <li><b>Sayfaların sırasını sekmeleri sürükleyerek değiştirin.</b><span>Gereksiz bir sayfayı <span class="btn">Sayfayı Sil</span> ile kaldırabilirsiniz.</span></li>
+  </ol>
+  <h2>Tekrarlanan grup</h2>
+  <p>Örneğin bir başvuruda birden fazla çocuğun bilgisi isteniyorsa "Çocuğun adı" ve "Doğum tarihi" alanlarını bir grupta toplayıp tekrarlanabilir yapabilirsiniz. Vatandaş her çocuk için <span class="btn">Ekle</span> butonuna basarak yeni bir satır açar.</p>
+  <ol class="steps">
+    <li><b>Üstteki grup görünümünü açın ve ilgili alanları bir gruba alın.</b></li>
+    <li><b>Grup ayarlarında <span class="btn">Tekrarlanabilir Grup</span> seçeneğini açın.</b></li>
+    <li><b>İsterseniz ekle butonunun yazısını ve en fazla kaç kez tekrarlanabileceğini belirleyin.</b><span>Bunun için <span class="btn">Ekle Butonu Etiketi</span> ve <span class="btn">Maksimum Tekrar Sayısı</span> alanlarını kullanın.</span></li>
+  </ol>
+</article>
+
+<article id="gorunum" data-grup="Form Oluşturma" data-baslik="Formun Görünümünü Özelleştirme" data-rol="birim yonetici">
+  <h1>Formun Görünümünü Özelleştirme</h1>
+  <p class="intro">Formun renklerini, yazı tipini, üst görselini ve gönder butonunu <span class="btn">Genel Form Ayarları</span> penceresinden değiştirebilirsiniz.</p>
+  <table>
+    <tr><th>Sekme</th><th>Neyi değiştirir?</th></tr>
+    <tr><td><span class="btn">Genel</span></td><td>Formun genişliği, arka planı, yazı tipi, renkleri ve soru numaralarının gösterilip gösterilmeyeceği.</td></tr>
+    <tr><td><span class="btn">Banner</span></td><td>Formun üstünde görünen görsel ve başlık.</td></tr>
+    <tr><td><span class="btn">Logo</span></td><td>Formda görünecek logo.</td></tr>
+    <tr><td><span class="btn">Adım Göstergesi</span></td><td>Çok sayfalı formlarda vatandaşa hangi adımda olduğunu gösteren çubuk.</td></tr>
+    <tr><td><span class="btn">Buton</span></td><td>Gönder butonunun yazısı ve rengi (örnek: "Başvurumu Gönder").</td></tr>
+  </table>
+</article>
+
+<article id="kaydetme-gecmis" data-grup="Form Oluşturma" data-baslik="Önizleme, Kaydetme ve Form Geçmişi" data-rol="birim yonetici">
+  <h1>Önizleme, Kaydetme ve Form Geçmişi</h1>
+  <p class="intro">Form oluşturucunun üst kısmındaki butonlarla formu deneyebilir, kaydedebilir ve gerekirse eski bir hâline dönebilirsiniz.</p>
+  <ol class="steps">
+    <li><b><span class="btn">Önizleme</span> butonuyla formu vatandaşın gözünden görün.</b><span>Alanları doldurup koşulların doğru çalıştığını deneyin. Düzenlemeye dönmek için aynı butona tekrar basın.</span></li>
+    <li><b>Yanlış bir değişikliği <span class="btn">Geri Al</span> ile geri alın.</b><span>Geri aldığınız işlemi tekrar uygulamak için <span class="btn">Yinele</span>'yi kullanın.</span></li>
+    <li><b><span class="btn">Kaydet</span> ile değişiklikleri kaydedin.</b></li>
+    <li><b>Daha önce kaydettiğiniz bir hâle dönmek için <span class="btn">Form Geçmişi</span>'ni açın.</b><span>Kayıtlı sürümler tarih sırasıyla listelenir. Dönmek istediğiniz sürümün yanındaki <span class="btn">Geri Dön</span> butonuna tıklayın.</span></li>
+  </ol>
+  <div class="box info"><div class="t">İpucu</div>Benzer bir form hazırlayacaksanız formun alanlarını <span class="btn">⋯</span> menüsündeki <span class="btn">Kopyala</span> ile kopyalayıp yeni formda <span class="btn">Yapıştır</span> diyebilirsiniz.</div>
+</article>
+
+<!-- ============ FORM YÖNETİMİ ============ -->
+<article id="formlarim" data-grup="Form Yönetimi" data-baslik="Formlarım ve Form Listesi" data-rol="birim yonetici">
+  <h1>Formlarım ve Form Listesi</h1>
+  <p class="intro">Hazırladığınız bütün formlar <span class="btn">Formlarım</span> ekranında toplanır. Buradan formlarınızı bulabilir, düzenleyebilir ve sonuçlarına ulaşabilirsiniz.</p>
+  <h2>Özet ekranı</h2>
+  <p>Formlarım'a girdiğinizde önce bir özet ekranı açılır. Burada toplam form sayınızı, bugün formlarınızın kaç kez görüntülendiğini ve kaç yanıt geldiğini görürsünüz. Son 7 ya da 30 günün grafiği ile en çok yanıt alan formlar da bu ekrandadır.</p>
+  <details class="shots"><summary>Ekran görüntülerini göster (1)</summary>
+  <figure><img src="gorseller/formlarim-ozet.jpg" alt="Formlarım özet ekranı — Yeni Form Oluştur ve Form Marketine Git butonları en üstte." loading="lazy"><figcaption>Formlarım özet ekranı — Yeni Form Oluştur ve Form Marketine Git butonları en üstte.</figcaption></figure>
+  </details>
+  <h2>Form listesine ulaşma</h2>
+  <ol class="steps">
+    <li><b><span class="btn">Form Marketine Git</span> butonuna tıklayın.</b><span>Formlarınız kartlar hâlinde listelenir. İsterseniz tablo görünümüne geçebilirsiniz.</span></li>
+    <li><b>Aradığınız formu arama kutusuyla bulun.</b><span>Form adına, açıklamasına ya da oluşturan kişiye göre arayabilir; listeyi yeniden eskiye veya eskiden yeniye sıralayabilirsiniz.</span></li>
+    <li><b>Formun kartındaki <span class="btn">⋯</span> menüsünü açın ve yapmak istediğiniz işlemi seçin.</b>
+      <ul>
+        <li><span class="btn">Düzenle</span> — Form oluşturucuyu açar.</li>
+        <li><span class="btn">Sonuçlar</span> — Gelen yanıtları gösterir.</li>
+        <li><span class="btn">Paylaş</span> — Bağlantı ve kare kodu verir.</li>
+        <li><span class="btn">Ayarlar</span> — Formun genel ayarlarını açar.</li>
+        <li><span class="btn">Sil</span> — Formu siler.</li>
+      </ul>
+    </li>
+  </ol>
+  <details class="shots"><summary>Ekran görüntülerini göster (2)</summary>
+  <figure><img src="gorseller/form-listesi.jpg" alt="Form listesi — solda kaynak grupları, üstte arama ve sıralama, kartlarda görüntülenme ve yanıt sayısı." loading="lazy"><figcaption>Form listesi — solda kaynak grupları, üstte arama ve sıralama, kartlarda görüntülenme ve yanıt sayısı.</figcaption></figure>
+  <figure><img src="gorseller/kart-menusu.jpg" alt="Form kartındaki ⋯ menüsü." loading="lazy"><figcaption>Form kartındaki ⋯ menüsü.</figcaption></figure>
+  </details>
+  <div class="box warn" data-rol="birim"><div class="t">Dikkat</div>Listede yalnız <b>sizin oluşturduğunuz</b> formları ve size ayrıca yetki verilmiş formları görürsünüz. <span class="btn">Düzenle</span>, <span class="btn">Ayarlar</span> ve <span class="btn">Sil</span> seçenekleri yalnız kendi oluşturduğunuz formlarda görünür. Bir formu yayından kaldırmak (pasif yapmak) için sistem yöneticinize başvurun.</div>
+</article>
+
+<article id="form-ayarlari" data-grup="Form Yönetimi" data-baslik="Form Ayarları" data-rol="birim yonetici">
+  <h1>Form Ayarları</h1>
+  <p class="intro">Formun adı, açıklaması, kısa adresi ve vatandaşa gösterilecek mesajlar form oluşturucudaki <span class="btn">Ayarlar</span> sekmesinden düzenlenir.</p>
+  <ol class="steps">
+    <li><b>Formu düzenleme modunda açın ve <span class="btn">Ayarlar</span> sekmesine geçin.</b></li>
+    <li><b><span class="btn">Genel</span> bölümünde formun temel bilgilerini girin.</b><span><span class="btn">Web form ismi</span> ve <span class="btn">Web form açıklaması</span> alanlarını doldurun. Form kapalıyken vatandaşa gösterilecek yazıyı <span class="btn">Pasif form mesajı</span> alanına yazabilirsiniz.</span></li>
+    <li><b>Gerekirse diğer bölümleri düzenleyin.</b>
+      <ul>
+        <li><span class="btn">Sistem mesajları</span> — Form gönderildikten sonra vatandaşa gösterilecek teşekkür mesajı.</li>
+        <li><span class="btn">Başvuru Şartları</span> — Formu doldurmadan önce okunup onaylanması gereken metin (örneğin KVKK aydınlatma metni).</li>
+        <li><span class="btn">Planlama</span> — Formun hangi tarihler arasında açık kalacağı.</li>
+        <li><span class="btn">Erişim</span> — Formu kimlerin doldurabileceği.</li>
+        <li><span class="btn">Kara Liste</span> — Formu dolduramayacak kişiler.</li>
+        <li><span class="btn">SEO ve Sosyal Paylaşım</span> — Bağlantı paylaşıldığında görünen başlık ve görsel.</li>
+        <li><span class="btn">Yazdırma Şablonları</span> — Başvurunun çıktısının nasıl görüneceği.</li>
+      </ul>
+    </li>
+    <li><b><span class="btn">Kaydet</span> butonuna tıklayın.</b></li>
+  </ol>
+  <details class="shots"><summary>Ekran görüntülerini göster (1)</summary>
+  <figure><img src="gorseller/form-ayarlari.jpg" alt="Ayarlar sekmesi — solda bölümler, sağda Genel ayarlar." loading="lazy"><figcaption>Ayarlar sekmesi — solda bölümler, sağda Genel ayarlar.</figcaption></figure>
+  </details>
+</article>
+
+<article id="formu-paylasma" data-grup="Form Yönetimi" data-baslik="Formu Paylaşma" data-rol="birim yonetici">
+  <h1>Formu Paylaşma</h1>
+  <p class="intro">Hazırladığınız formu vatandaşa ulaştırmanın dört yolu vardır. Hepsine formun <span class="btn">Paylaş</span> sekmesinden ulaşırsınız.</p>
+  <figure class="video"><video controls preload="none" playsinline poster="video/paylasma-sonuclar.jpg" src="video/paylasma-sonuclar.mp4"></video><figcaption>▶ Kısa video: Formu paylaşma ve sonuçlar (39 sn)</figcaption></figure>
+  <ol class="steps">
+    <li><b>Form kartındaki <span class="btn">⋯</span> menüsünden ya da form oluşturucudan <span class="btn">Paylaş</span>'ı açın.</b></li>
+    <li><b>Size uygun paylaşım yolunu seçin:</b>
+      <ul>
+        <li><b>Bağlantı:</b> <span class="btn">Form URL</span> alanındaki adresi <span class="btn">Kopyala</span> ile kopyalayıp e-posta, SMS ya da duyuru metnine yapıştırın. <span class="btn">Ayrı Sekmede Aç</span> ile formun nasıl göründüğüne bakabilirsiniz.</li>
+        <li><b>Kare kod (QR):</b> <span class="btn">QR Kodu İndir</span> ile kodu indirip afiş, broşür ya da bilgilendirme ekranlarında kullanın. Vatandaş telefon kamerasıyla okutarak forma ulaşır.</li>
+        <li><b>Sosyal medya:</b> WhatsApp, Facebook, X, LinkedIn, Telegram veya e-postayla tek tıkla paylaşın.</li>
+        <li><b>Web sitesine ekleme:</b> Formu belediye ya da müdürlük web sitesine yerleştirmek için gömme kodunu alın. Formun sayfada nasıl görüneceğini (sayfa içinde, tam ekran, yan sekme, açılır pencere vb.) seçebilirsiniz. Kodu sitenizi yöneten ekibe iletmeniz yeterlidir.</li>
+      </ul>
+    </li>
+  </ol>
+  <details class="shots"><summary>Ekran görüntülerini göster (1)</summary>
+  <figure><img src="gorseller/paylas.jpg" alt="Paylaş sekmesi — kare kod ve form bağlantısı. Aşağı kaydırınca sosyal medya ve web sitesine ekleme seçenekleri gelir." loading="lazy"><figcaption>Paylaş sekmesi — kare kod ve form bağlantısı. Aşağı kaydırınca sosyal medya ve web sitesine ekleme seçenekleri gelir.</figcaption></figure>
+  </details>
+  <div class="box warn"><div class="t">Dikkat</div>Paylaşmadan önce formu <span class="btn">Önizleme</span> ile mutlaka bir kez doldurup deneyin. Bağlantı bir kez dağıtıldıktan sonra yapılan büyük değişiklikler, o güne kadar gelen yanıtlarla yeni yanıtların farklı olmasına yol açar.</div>
+</article>
+
+<article id="sonuclar" data-grup="Form Yönetimi" data-baslik="Sonuçlar ve İstatistikler" data-rol="birim yonetici">
+  <h1>Sonuçlar ve İstatistikler</h1>
+  <p class="intro">Formunuza gelen yanıtları formun <span class="btn">Sonuçlar</span> sekmesinden izlersiniz. Yanıtlar dört ayrı görünümde sunulur.</p>
+  <figure class="video"><video controls preload="none" playsinline poster="video/paylasma-sonuclar.jpg" src="video/paylasma-sonuclar.mp4"></video><figcaption>▶ Kısa video: Formu paylaşma ve sonuçlar (39 sn)</figcaption></figure>
+  <ol class="steps">
+    <li><b>Form kartındaki <span class="btn">⋯</span> menüsünden <span class="btn">Sonuçlar</span>'ı seçin.</b></li>
+    <li><b>İhtiyacınıza göre sekmeyi seçin:</b>
+      <ul>
+        <li><span class="btn">Yanıtlar</span> — Gelen her başvuru bir satırdır. Bir satıra tıklayınca başvurunun tüm ayrıntısı açılır.</li>
+        <li><span class="btn">Pano</span> — Yanıtların grafiklerle özeti.</li>
+        <li><span class="btn">İstatistik</span> — Formun kaç kez görüntülendiği, kaç kez doldurulduğu, doldurulma yüzdesi ve ortalama doldurma süresi. Masaüstü ve mobil ayrı ayrı gösterilir.</li>
+        <li><span class="btn">Randevular</span> — Formunuzda randevu alanı varsa alınan randevular takvim üzerinde görünür.</li>
+      </ul>
+    </li>
+    <li><b>Yanıtları Excel'e almak için tablonun indirme butonunu kullanın.</b></li>
+  </ol>
+  <details class="shots"><summary>Ekran görüntülerini göster (1)</summary>
+  <figure><img src="gorseller/sonuclar.jpg" alt="Sonuçlar → İstatistik: yanıt, görüntülenme, doldurulma yüzdesi ve ortalama süre." loading="lazy"><figcaption>Sonuçlar → İstatistik: yanıt, görüntülenme, doldurulma yüzdesi ve ortalama süre.</figcaption></figure>
+  </details>
+  <div class="box info"><div class="t">İpucu</div>Görüntülenme sayısı yüksek ama doldurulma yüzdesi düşükse form uzun ya da anlaşılması zor olabilir. Zorunlu alan sayısını azaltmayı veya formu sayfalara bölmeyi deneyin.</div>
+</article>
+
+<!-- ============ BAŞVURULAR ============ -->
+<article id="gorevlerim" data-grup="Başvurular" data-baslik="Form Sonuçları" data-rol="birim yonetici">
+  <h1>Form Sonuçları</h1>
+  <p class="intro">Formlarınızdan gelen ve biriminize yönlendirilen başvurular <span class="btn">Form Sonuçları</span> ekranında listelenir.</p>
+  <ol class="steps">
+    <li><b>Sol menüden <span class="btn">Form Sonuçları</span>'na girin.</b><span>Biriminize ve size atanmış başvurular listelenir.</span></li>
+    <li><b>Aradığınız başvuruyu bulun.</b><span>Üstteki <span class="btn">Arama yap</span> kutusuna başvuru numarası, isim ya da bir kelime yazın. Daha ayrıntılı süzmek için tablo başlıklarındaki filtreleri (birim, konu, durum, tarih vb.) kullanın; sık kullandığınız süzmeleri <span class="btn">Filtre</span> menüsünden kaydedebilirsiniz.</span></li>
+    <li><b>İncelemek istediğiniz başvuruya tıklayın.</b><span>Başvurunun formda doldurulan bilgileri, ekleri ve o güne kadar yapılan işlemler aynı ekranda açılır. Başvuruyu yeni sekmede açmak için satıra çift tıklayın.</span></li>
+  </ol>
+  <p>Sağ üstteki <span class="btn">Tüm Başvurular</span> listesinden yalnız belirli başvuruları görebilirsiniz: Bekleyen, Eskale, Sonuçlanmış, Dahil Olduğum, Ertelenmiş ya da Yıldızlanmış başvurular.</p>
+  <details class="shots"><summary>Ekran görüntülerini göster (1)</summary>
+  <figure><img src="gorseller/form-sonuclari.jpg" alt="Form Sonuçları listesi. Görselde kişisel bilgiler gizlenmiştir." loading="lazy"><figcaption>Form Sonuçları listesi. Görselde kişisel bilgiler gizlenmiştir.</figcaption></figure>
+  </details>
+  <div class="box info"><div class="t">İpucu</div>Listeyi Excel'e almak için <span class="btn">+ Yeni</span> butonunun yanındaki yeşil Excel butonunu kullanın.</div>
+</article>
+
+<article id="basvuru-islemleri" data-grup="Başvurular" data-baslik="Başvuruyu İşleme Alma ve Sonuçlandırma" data-rol="birim yonetici">
+  <h1>Başvuruyu İşleme Alma ve Sonuçlandırma</h1>
+  <p class="intro">Bir başvuru genellikle şu yolu izler: gelir, işleme alınır, gerekirse başka birine aktarılır ve sonuçlandırılır. Her adım başvurunun geçmişine kaydedilir.</p>
+  <figure class="video"><video controls preload="none" playsinline poster="video/basvuru-sonuclandirma.jpg" src="video/basvuru-sonuclandirma.mp4"></video><figcaption>▶ Kısa video: Başvuruyu sonuçlandırma (47 sn)</figcaption></figure>
+  <p>Bir başvuruyu açtığınızda solda başvuru sahibinin bilgileri ve formda doldurulan alanlar, sağda işlem kutusu ve başvurunun geçmişi (<span class="btn">Akış</span>) yer alır. İşlem kutusunun altında <span class="btn">Aktar</span>, <span class="btn">Sonuçlandır</span>, <span class="btn">İşleme al</span>, <span class="btn">Not ekle</span> ve <span class="btn">+ Diğer</span> butonları bulunur.</p>
+  <details class="shots"><summary>Ekran görüntülerini göster (1)</summary>
+  <figure><img src="gorseller/basvuru-detay.jpg" alt="Açılmış bir başvuru — solda bilgiler, sağda işlem kutusu ve akış." loading="lazy"><figcaption>Açılmış bir başvuru — solda bilgiler, sağda işlem kutusu ve akış.</figcaption></figure>
+  </details>
+  <ol class="steps">
+    <li><b>Başvuruyu açın ve <span class="btn">İşleme al</span> butonuna tıklayın.</b><span>Böylece başvurunun üzerinde çalışıldığı görünür ve başkası aynı işi tekrar yapmaz.</span></li>
+    <li><b>Başvuru başka bir birimin, konunun ya da kişinin işiyse <span class="btn">Aktar</span>'ı kullanın.</b><span><span class="btn">Aktarma Seçenekleri</span> açılır. Birimi, gerekirse konuyu ve kişiyi seçin; aktarma nedenini açıklama kutusuna yazıp <span class="btn">Aktar</span>'a tıklayın. Sık aktardığınız kişiler <span class="btn">Favoriler</span>'de listelenir.</span></li>
+    <li><b>Başvuru biriminizi hiç ilgilendirmiyorsa <span class="btn">+ Diğer</span> menüsündeki <span class="btn">İlgisiz</span> ile geri gönderin.</b><span>Başvuru, size aktaran birime ve kişiye geri döner. Listede bir <span class="btn">İlgisiz Nedeni</span> varsa seçmeniz gerekir; kısa bir açıklama yazmanız başvurunun doğru yere daha hızlı ulaşmasını sağlar.</span></li>
+    <li><b>İş tamamlandığında <span class="btn">Sonuçlandır</span> butonuna tıklayın.</b><span>Yapılan işi kutuya kısaca yazın, ardından <span class="btn">Olumlu sonuçlandır</span> ya da <span class="btn">Olumsuz sonuçlandır</span>'ı seçin. Sonuç nedeni listesi çıkarsa uygun nedeni seçin. Vazgeçmek için <span class="btn">Vazgeç</span>'e basın.</span></li>
+  </ol>
+  <details class="shots"><summary>Ekran görüntülerini göster (3)</summary>
+  <figure><img src="gorseller/aktar.jpg" alt="Aktar'a tıklayınca açılan Aktarma Seçenekleri — birim kırılımları ve aktarılacak kişi. Kişi adları gizlenmiştir." loading="lazy"><figcaption>Aktar'a tıklayınca açılan Aktarma Seçenekleri — birim kırılımları ve aktarılacak kişi. Kişi adları gizlenmiştir.</figcaption></figure>
+  <figure><img src="gorseller/sonuclandir.jpg" alt="Sonuçlandır'a tıklayınca çıkan Olumlu / Olumsuz sonuçlandır seçenekleri." loading="lazy"><figcaption>Sonuçlandır'a tıklayınca çıkan Olumlu / Olumsuz sonuçlandır seçenekleri.</figcaption></figure>
+  <figure><img src="gorseller/diger-menusu.jpg" alt="+ Diğer menüsü — İlgisiz burada." loading="lazy"><figcaption>+ Diğer menüsü — İlgisiz burada.</figcaption></figure>
+  </details>
+  <div class="box warn"><div class="t">Dikkat</div>Sonuçlandırma metni başvurunun kalıcı kaydıdır. Vatandaşa bilgi verilecekse metni açık ve anlaşılır yazın.</div>
+</article>
+
+<article id="diger-araclar" data-grup="Başvurular" data-baslik="Toplu İşlemler ve Diğer Araçlar" data-rol="birim yonetici">
+  <h1>Toplu İşlemler ve Diğer Araçlar</h1>
+  <p class="intro">Çok sayıda başvuruyla çalışırken işinizi hızlandıracak araçlar.</p>
+  <h2>Toplu işlem</h2>
+  <ol class="steps">
+    <li><b><span class="btn">Form Sonuçları</span> listesinde işlem yapmak istediğiniz başvuruların solundaki kutucukları işaretleyin.</b><span>Sayfadaki bütün başvuruları seçmek için <span class="btn">Toplu Seçim</span> sütun başlığındaki kutucuğu kullanın.</span></li>
+    <li><b><span class="btn">Filtre</span> butonunun yanında beliren <span class="btn">Toplu İşlem</span> menüsünü açın.</b></li>
+    <li><b>Yapmak istediğiniz işlemi seçin.</b><span>Seçili başvuruları topluca <span class="btn">Aktar</span>, <span class="btn">Not ekle</span>, <span class="btn">İşleme al</span> ya da <span class="btn">Sonuçlandır</span> işlemlerinden geçirebilirsiniz.</span></li>
+  </ol>
+  <details class="shots"><summary>Ekran görüntülerini göster (1)</summary>
+  <figure><img src="gorseller/toplu-islem.jpg" alt="Bir başvuru seçilince Filtre'nin yanında Toplu İşlem menüsü belirir." loading="lazy"><figcaption>Bir başvuru seçilince Filtre'nin yanında Toplu İşlem menüsü belirir.</figcaption></figure>
+  </details>
+  <h2>Başvuru içindeki araçlar</h2>
+  <ul class="plain">
+    <li><b>Takipçi ekleme:</b> Sol paneldeki <span class="btn">Takipçi Ekle</span> simgesiyle, başvurudaki gelişmelerden haberdar olması gereken bir mesai arkadaşınızı ekleyin.</li>
+    <li><b>Yapılacaklar listesi:</b> İşlem kutusundaki <span class="btn">⋮</span> menüsünden <span class="btn">Yapılacaklar Listesi</span>'ni seçerek birden fazla adımı olan işleri maddeler hâlinde takip edin.</li>
+    <li><b>SMS / e-posta:</b> Başvuru sahibinin adının altındaki renkli iletişim simgeleriyle başvurunun içinden SMS ya da e-posta gönderin.</li>
+    <li><b>Hedeflenen bitiş tarihi:</b> Durum panelindeki tarihin yanındaki kalem simgesiyle işin ne zaman biteceğini güncelleyin.</li>
+    <li><b>Yapay zekâ desteği:</b> İşlem kutusundaki mavi <span class="btn">AI</span> düğmesi (<span class="btn">Yapay Zeka Araçları</span>) ile cevap taslağı hazırlatabilirsiniz.</li>
+    <li><b>Dikte (sesli yazı):</b> İşlem kutusundaki mikrofon simgesine (<span class="btn">Dikte</span>) basıp konuşarak yazabilirsiniz.</li>
+    <li><b>Geçmiş:</b> Başvuruda yapılan bütün işlemler <span class="btn">Akış</span> sekmesinde görünür. Aynı kişinin önceki başvuruları <span class="btn">Geçmiş Başvurular</span>, bağlantılı başvurular <span class="btn">İlişkili Başvurular</span> sekmesindedir; düzenleme ve bildirim geçmişi <span class="btn">Diğer</span> altında yer alır.</li>
+  </ul>
+</article>
+
+<!-- ============ YÖNETİM (yalnız yönetici) ============ -->
+<article id="tum-formlar" data-grup="Yönetim" data-baslik="Tüm Formlar ve Yayın Durumu" data-rol="yonetici">
+  <h1>Tüm Formlar ve Yayın Durumu</h1>
+  <p class="intro">Sistem yöneticisi, Formlarım'da bütün birimlerin formlarını görür ve düzenleyebilir.</p>
+  <ol class="steps">
+    <li><b>Formlarım'da <span class="btn">Oluşturan kişi</span> filtresiyle bir birimin ya da kişinin formlarını listeleyin.</b></li>
+    <li><b>Bir formu yayından kaldırmak için formun <span class="btn">Ayarlar</span> → <span class="btn">Genel</span> bölümündeki <span class="btn">Aktif</span> düğmesini kapatıp kaydedin.</b><span>Pasif formlar doldurulamaz; vatandaş <span class="btn">Pasif form mesajı</span>'nda yazdığınız metni görür.</span></li>
+    <li><b>Formları gruplamak için <span class="btn">Yeni Kaynak Grubu</span> oluşturun.</b><span>Örneğin her daire başkanlığının formlarını ayrı bir grupta toplayabilirsiniz.</span></li>
+  </ol>
+</article>
+
+<article id="form-yetkileri" data-grup="Yönetim" data-baslik="Form Yetkileri ve Menü" data-rol="yonetici">
+  <h1>Form Yetkileri ve Menü</h1>
+  <p class="intro">Birim personeli varsayılan olarak yalnız kendi oluşturduğu formları görür. Bir formu başka kullanıcılara açmak yöneticinin işidir.</p>
+  <ol class="steps">
+    <li><b>Formun <span class="btn">Ayarlar</span> sekmesini açın.</b></li>
+    <li><b>Soldaki <span class="btn">Yetkiler</span> bölümünü açın.</b><span><span class="btn">Kullanıcı Yetkileri</span> altında iki liste vardır: <span class="btn">Görebilecek kullanıcılar</span> ve <span class="btn">Düzenleyebilecek kullanıcılar</span>. Formu açmak istediğiniz kişileri ilgili listeye ekleyin.</span></li>
+    <li><b>Formun başvurularının sol menüde ayrı bir başlık olarak görünmesini istiyorsanız <span class="btn">Genel</span> bölümünde <span class="btn">Sol menüde göster</span>'i açın ve bir <span class="btn">Menü adı</span> yazın.</b></li>
+    <li><b><span class="btn">Kaydet</span> butonuna tıklayın.</b></li>
+  </ol>
+</article>
+
+<article id="rol-kullanici" data-grup="Yönetim" data-baslik="Rol ve Kullanıcı Tanımlama" data-rol="yonetici">
+  <h1>Rol ve Kullanıcı Tanımlama</h1>
+  <p class="intro">Bir personelin E-Form'da neler yapabileceği, kendisine verilen rolle belirlenir. Bu kılavuzdaki birim personeli bölümleri "E-Form Birimler" rolüne göre yazılmıştır.</p>
+  <ol class="steps">
+    <li><b>Ayarlar'da <span class="btn">Kullanıcılar</span> sekmesini açın ve personeli bulun.</b></li>
+    <li><b><span class="btn">Genel Bilgiler</span> bölümündeki <span class="btn">Rol</span> alanından <span class="btn">E-Form Birimler</span>'i seçin, birimini belirleyip kaydedin.</b><span>Personel girişte Ana Sayfa'yı görür; Formlarım, Pano ve Form Sonuçları menülerine erişir.</span></li>
+    <li><b>Rolün yetkilerini değiştirmek gerekirse Ayarlar'daki <span class="btn">Roller</span> sekmesinden rolü düzenleyin.</b><span>Rolde yaptığınız değişiklik, o role sahip bütün kullanıcıları etkiler.</span></li>
+  </ol>
+  <div class="box warn"><div class="t">Dikkat</div>Tek bir kişiye fazladan yetki vermek için rolü değiştirmek yerine o kullanıcının kendi yetkilerini düzenleyin.</div>
+</article>
+
+    <div id="pager" class="pager"></div>
+    <div id="lb"><img alt=""></div>
+    <footer>E-Form — Kullanım kılavuzu</footer>
+  </main>
+
+<script>
+(function(){
+  var arts=[].slice.call(document.querySelectorAll('article'));
+  var nav=document.getElementById('nav'), q=document.getElementById('q'), pager=document.getElementById('pager'),
+      empty=document.getElementById('empty'), results=document.getElementById('results');
+  var params=new URLSearchParams(location.search);
+  var rol=params.get('rol')==='yonetici'?'yonetici':'birim';
+  var curId=location.hash.slice(1);
+  // her makaleye geri dönüş ve grup adı
+  arts.forEach(function(a){
+    var h=a.querySelector('h1');
+    var b=document.createElement('a'); b.className='back'; b.href='#ana'; b.textContent='← Ne yapmak istiyorsunuz?';
+    var c=document.createElement('div'); c.className='crumb'; c.textContent=a.getAttribute('data-grup');
+    a.insertBefore(b,h); a.insertBefore(c,h);
+  });
+  function hasRol(el){var r=el.getAttribute('data-rol');return !r||r.split(' ').indexOf(rol)>-1;}
+  function norm(s){return (s||'').toLocaleLowerCase('tr');}
+  function mine(){return arts.filter(hasRol);}
+  function buildNav(list,current){
+    var h='<div class="nav-head">Tüm konular <button class="ghost" id="navClose" aria-label="Kapat">✕</button></div>', g=null;
+    list.forEach(function(a){
+      var n=a.getAttribute('data-grup');
+      if(n!==g){ if(g!==null)h+='</ul></div>'; h+='<div class="grp"><button tabindex="-1">'+n+'</button><ul>'; g=n; }
+      h+='<li><a href="#'+a.id+'"'+(a===current?' class="active"':'')+'>'+a.getAttribute('data-baslik')+'</a></li>';
+    });
+    if(g!==null)h+='</ul></div>';
+    h+='<div class="roles" role="group" aria-label="Kimin için?"><button data-rol="birim" aria-pressed="'+(rol==='birim')+'">Birim personeli</button><button data-rol="yonetici" aria-pressed="'+(rol==='yonetici')+'">Sistem yöneticisi</button></div>';
+    nav.innerHTML=h;
+    document.getElementById('navClose').onclick=function(){document.body.classList.remove('nav-open');};
+    [].forEach.call(nav.querySelectorAll('.roles button'),function(b){b.onclick=function(){
+      rol=b.getAttribute('data-rol');
+      try{var u=new URL(location.href);u.searchParams.set('rol',rol);history.replaceState(null,'',u);}catch(e){}
+      render();
+    };});
+  }
+  function search(){
+    var t=norm(q.value).trim();
+    document.body.classList.toggle('searching',!!t);
+    if(!t){results.innerHTML='';empty.hidden=true;return;}
+    var words=t.split(/\s+/);
+    var hit=mine().map(function(a){
+      var tx=norm(a.textContent), ti=norm(a.getAttribute('data-baslik')), sc=0;
+      words.forEach(function(w){ var k=w.slice(0,Math.max(3,w.length-3)); if(ti.indexOf(k)>-1)sc+=5; var c=tx.split(k).length-1; if(c)sc+=1+Math.min(c,6)/2; });
+      return {a:a,sc:sc};
+    }).filter(function(x){return x.sc>=words.length;}).sort(function(x,y){return y.sc-x.sc;}).slice(0,6);
+    results.innerHTML=hit.map(function(x){var p=x.a.querySelector('.intro');return '<a href="#'+x.a.id+'"><b>'+x.a.getAttribute('data-baslik')+'</b><small>'+(p?p.textContent:'')+'</small></a>';}).join('');
+    empty.hidden=hit.length>0;
+  }
+  function render(){
+    var list=mine();
+    var cur=list.filter(function(a){return a.id===curId;})[0];
+    document.body.classList.toggle('home',!cur);
+    arts.forEach(function(a){a.classList.toggle('on',a===cur);});
+    document.querySelectorAll('article [data-rol]').forEach(function(el){el.hidden=!hasRol(el);});
+    buildNav(list,cur);
+    pager.innerHTML='';
+    if(cur){
+      var i=list.indexOf(cur), p=list[i-1], n=list[i+1];
+      pager.innerHTML=(p?'<a href="#'+p.id+'"><small>← Önceki</small>'+p.getAttribute('data-baslik')+'</a>':'<span></span>')+
+                      (n?'<a class="next" href="#'+n.id+'"><small>Sonraki →</small>'+n.getAttribute('data-baslik')+'</a>':'<span></span>');
+      document.title=cur.getAttribute('data-baslik')+' — E-Form Kullanım Kılavuzu';
+    } else { document.title='E-Form Kullanım Kılavuzu'; search(); }
+    [].forEach.call(document.querySelectorAll('video'),function(v){ if(!cur||!cur.contains(v)) v.pause(); });
+  }
+  q.addEventListener('input',search);
+  q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ var f=results.querySelector('a'); if(f){e.preventDefault();go(f.getAttribute('href').slice(1));} } });
+  function go(id){
+    curId=id==='ana'?'':id;
+    try{history.pushState(null,'','#'+id);}catch(e){}
+    document.body.classList.remove('nav-open');
+    render();window.scrollTo(0,0);
+    if(!curId) setTimeout(function(){q.focus();},50);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a)return;
+    var id=a.getAttribute('href').slice(1);
+    if(id!=='ana'&&!document.getElementById(id))return;
+    e.preventDefault(); go(id);
+  });
+  window.addEventListener('hashchange',function(){var h=location.hash.slice(1);curId=h==='ana'?'':h;render();window.scrollTo(0,0);});
+  var lb=document.getElementById('lb');
+  document.addEventListener('click',function(e){
+    if(e.target.matches&&e.target.matches('figure img')){lb.querySelector('img').src=e.target.src;lb.classList.add('on');}
+    else if(e.target.closest&&e.target.closest('#lb')){lb.classList.remove('on');}
+  });
+  document.getElementById('menuBtn').onclick=function(){document.body.classList.add('nav-open');};
+  document.getElementById('veil').onclick=function(){document.body.classList.remove('nav-open');};
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){document.body.classList.remove('nav-open');lb.classList.remove('on');} });
+  render();
+})();
+</script>
+</body>
+</html>
